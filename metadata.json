@@ -1,0 +1,6 @@
+{
+  "name": "SSG Oracle ERP - Đối tác Tư vấn & Triển khai",
+  "description": "Công ty Cổ phần Giải pháp Quản lý SSG (SSG JSC) - Tư vấn và triển khai giải pháp quản trị doanh nghiệp Oracle ERP, FSS, CX, Data Management & AI từ năm 2007.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
