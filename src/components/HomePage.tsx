@@ -16,9 +16,11 @@ import {
 } from './ClientLogoSprite';
 import { OracleSolutionsExplorer } from './OracleSolutionsExplorer';
 import { TechnologyPartnersSection } from './TechnologyPartnersSection';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface HomePageProps {
   t: CorporateDictionary;
+  customHeroSlides?: HeroSlideConfig[];
   onNavigate: (page: PageId, subTabId?: string) => void;
 }
 
@@ -122,9 +124,11 @@ function evalCubicBezier(curve: StreamCurve, t: number): Point2D {
 
 // Smooth JS Count-Up component for the 4 Enterprise Metrics (Option 1)
 const AnimatedMetricFigure: React.FC<{ rawFigure: string }> = ({ rawFigure }) => {
-  const numMatch = rawFigure.match(/\d+/);
+  const trimmed = rawFigure.trim();
+  const isSimpleCountable = /^\d+\+?$/.test(trimmed);
+  const numMatch = trimmed.match(/\d+/);
   const targetNum = numMatch ? parseInt(numMatch[0], 10) : 0;
-  const hasPlus = rawFigure.includes('+');
+  const hasPlus = trimmed.endsWith('+');
   const startNum = targetNum > 1000 ? 1985 : 0;
 
   const [displayNum, setDisplayNum] = useState<number>(startNum);
@@ -132,6 +136,10 @@ const AnimatedMetricFigure: React.FC<{ rawFigure: string }> = ({ rawFigure }) =>
   const hasAnimatedRef = useRef<boolean>(false);
 
   useEffect(() => {
+    if (!isSimpleCountable) return;
+    hasAnimatedRef.current = false;
+    setDisplayNum(startNum);
+
     const el = containerRef.current;
     if (!el) return;
 
@@ -145,7 +153,6 @@ const AnimatedMetricFigure: React.FC<{ rawFigure: string }> = ({ rawFigure }) =>
       const tick = (now: number) => {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / durationMs, 1);
-        // EaseOutQuart curve
         const eased = 1 - Math.pow(1 - progress, 4);
         const current = Math.round(startNum + (targetNum - startNum) * eased);
         setDisplayNum(current);
@@ -170,7 +177,15 @@ const AnimatedMetricFigure: React.FC<{ rawFigure: string }> = ({ rawFigure }) =>
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [targetNum, startNum]);
+  }, [isSimpleCountable, targetNum, startNum]);
+
+  if (!isSimpleCountable) {
+    return (
+      <span className="inline-flex items-baseline text-[36px] sm:text-[54px] lg:text-[60px] font-light tracking-[-0.04em] leading-none text-[#111315] tabular-nums select-none">
+        {trimmed}
+      </span>
+    );
+  }
 
   return (
     <span
@@ -247,9 +262,9 @@ const HeroSlideOverlay = memo<HeroSlideOverlayProps>(
   ({ isVi, slides, heroCardLayerRef, onNavigate }) => {
     const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
     const [isPaused, setIsPaused] = useState<boolean>(false);
-    const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
     const slideElapsedRef = useRef<number>(0);
     const progressFillRef = useRef<HTMLSpanElement | null>(null);
+    const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
     const selectSlide = useCallback(
       (index: number) => {
@@ -302,6 +317,23 @@ const HeroSlideOverlay = memo<HeroSlideOverlayProps>(
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={(e) => {
+                const touch = e.touches[0];
+                if (touch) {
+                  touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+                }
+              }}
+              onTouchEnd={(e) => {
+                const start = touchStartRef.current;
+                touchStartRef.current = null;
+                const touch = e.changedTouches[0];
+                if (!start || !touch || slides.length <= 1) return;
+                const dx = touch.clientX - start.x;
+                const dy = touch.clientY - start.y;
+                if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                  selectSlide(activeSlideIdx + (dx < 0 ? 1 : -1));
+                }
+              }}
               className="relative w-full min-h-0 sm:h-[416px] lg:h-[436px] bg-[#0e1d2a]/78 backdrop-blur-md p-5 sm:p-10 md:p-12 flex flex-col overflow-hidden"
             >
               {/* Subtle 1px Top Specular Reflection Edge */}
@@ -441,33 +473,12 @@ const HeroSlideOverlay = memo<HeroSlideOverlayProps>(
             </div>
           </div>
 
-          {/* Option 3: Pure Minimalist Editorial Progress Lines (Hover-only Tooltip, Zero Clutter) */}
+          {/* Pure Minimalist Editorial Progress Lines (Zero Clutter) */}
           <div
             onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => {
-              setIsPaused(false);
-              setHoveredIdx(null);
-            }}
+            onMouseLeave={() => setIsPaused(false)}
             className="relative flex flex-col items-start lg:items-end self-start lg:self-end lg:pb-1 select-none"
           >
-            {/* Whisper-quiet slide label revealed ONLY on hover */}
-            <div className="h-7 flex items-end justify-start lg:justify-end mb-1.5 pointer-events-none">
-              <AnimatePresence mode="wait">
-                {hoveredIdx !== null && slides[hoveredIdx] && (
-                  <motion.div
-                    key={slides[hoveredIdx].id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 2 }}
-                    transition={{ duration: 0.24, ease: HERO_EASE_OUT }}
-                    className="bg-[#0e1d2a]/75 backdrop-blur-md border border-white/12 px-2.5 py-1 text-[11px] font-medium tracking-[0.03em] text-white/90 whitespace-nowrap"
-                  >
-                    {slides[hoveredIdx].shortLabel}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
             {/* 4 Pure Hairline Progress Segments */}
             <div
               className="flex items-center gap-2.5"
@@ -484,9 +495,6 @@ const HeroSlideOverlay = memo<HeroSlideOverlayProps>(
                     aria-selected={isCurrent}
                     aria-label={slide.shortLabel}
                     onClick={() => selectSlide(idx)}
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                    onFocus={() => setHoveredIdx(idx)}
-                    onBlur={() => setHoveredIdx(null)}
                     className="py-2.5 cursor-pointer focus:outline-hidden group"
                   >
                     <span
@@ -598,7 +606,7 @@ const EnterpriseChallengesSection = memo<EnterpriseChallengesSectionProps>(
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+                        transition={{ duration: 0.32, ease: EASE_SMOOTH }}
                         className="overflow-hidden bg-[#F3F8FA]"
                       >
                         <div className="p-5 space-y-4 border-t border-[#DCE4EE]">
@@ -658,8 +666,8 @@ const EnterpriseChallengesSection = memo<EnterpriseChallengesSectionProps>(
                         layoutId="activeChallengeFluidPill"
                         transition={{
                           type: 'spring',
-                          stiffness: 380,
-                          damping: 34,
+                          stiffness: 260,
+                          damping: 30,
                         }}
                         className="absolute inset-0 bg-[#0e1d2a] border-l-[3px] border-l-[#00FFFF]"
                       />
@@ -700,13 +708,20 @@ const EnterpriseChallengesSection = memo<EnterpriseChallengesSectionProps>(
                 />
               )}
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentChallenge.id}
                   initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.34, ease: EASE_SMOOTH },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -4,
+                    transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                  }}
                   className="flex flex-col h-full justify-between"
                 >
                   <div className="space-y-5">
@@ -726,8 +741,8 @@ const EnterpriseChallengesSection = memo<EnterpriseChallengesSectionProps>(
                             initial={{ opacity: 0, x: -6 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{
-                              duration: 0.24,
-                              delay: 0.06 * i,
+                              duration: 0.34,
+                              delay: 0.05 * i,
                               ease: EASE_SMOOTH,
                             }}
                             className="flex items-start gap-2.5"
@@ -759,19 +774,26 @@ const EnterpriseChallengesSection = memo<EnterpriseChallengesSectionProps>(
   }
 );
 
-export const HomePage: React.FC<HomePageProps> = ({ t, onNavigate }) => {
+export const HomePage: React.FC<HomePageProps> = ({
+  t,
+  customHeroSlides,
+  onNavigate,
+}) => {
   const isVi = t.nav.home === 'Trang chủ';
 
   const heroSlides = useMemo(
     () =>
-      getHeroSlides(
-        isVi,
-        t.home.heroKicker,
-        t.home.heroHeading,
-        t.home.primaryAction,
-        t.home.secondaryAction
-      ),
+      customHeroSlides && customHeroSlides.length > 0
+        ? customHeroSlides
+        : getHeroSlides(
+            isVi,
+            t.home.heroKicker,
+            t.home.heroHeading,
+            t.home.primaryAction,
+            t.home.secondaryAction
+          ),
     [
+      customHeroSlides,
       isVi,
       t.home.heroKicker,
       t.home.heroHeading,
@@ -1116,8 +1138,14 @@ export const HomePage: React.FC<HomePageProps> = ({ t, onNavigate }) => {
             </h2>
           </div>
 
-          {/* 4 Open, Borderless Executive Service Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-8 sm:gap-y-12">
+          {/* 4 Open, Borderless Executive Service Pillars (Horizontal Swipe on Mobile) */}
+          <MobileSwipeDeck
+            breakpoint="sm"
+            desktopGridClassName="sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-8 lg:gap-x-12 sm:gap-y-12"
+            slideWidthClassName="w-[82%]"
+            mobileCardClassName="bg-[#F7F9FB] border border-[#E3E8EE] p-5 sm:bg-transparent sm:border-0 sm:p-0"
+            ariaLabel={isVi ? 'Dịch vụ cốt lõi SSG' : 'SSG Core Services'}
+          >
             {[
               {
                 id: 'oracle-erp-implementation',
@@ -1163,7 +1191,7 @@ export const HomePage: React.FC<HomePageProps> = ({ t, onNavigate }) => {
               <div
                 key={item.id}
                 onClick={() => go('services', item.id)}
-                className="group cursor-pointer flex flex-col items-start"
+                className="group cursor-pointer flex flex-col items-start h-full"
               >
                 <div className="w-10 h-10 rounded-[2px] bg-[#DCEBF7] group-hover:bg-[#C6E0F5] flex items-center justify-center mb-4 sm:mb-7 transition-colors duration-200">
                   {item.icon}
@@ -1176,7 +1204,7 @@ export const HomePage: React.FC<HomePageProps> = ({ t, onNavigate }) => {
                 <p className="oracle-body text-[#5C646E]">{item.body}</p>
               </div>
             ))}
-          </div>
+          </MobileSwipeDeck>
         </div>
       </section>
 

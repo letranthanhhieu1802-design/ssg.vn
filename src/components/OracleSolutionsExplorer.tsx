@@ -156,10 +156,10 @@ const ExpandableTray: React.FC<ExpandableTrayProps> = ({
     >
       <div className="overflow-hidden min-h-0">
         {/* Top spacing as padding (never margin) inside overflow-hidden to eliminate first/last-frame snaps */}
-        <div className="pt-3.5">
+        <div className="pt-2.5 lg:pt-3.5">
           {renderedGroup && (
             <div
-              className={`bg-white rounded-[6px] px-6 py-7 sm:px-9 sm:py-8 relative shadow-[0_6px_20px_rgba(14,29,42,0.08)] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`bg-white rounded-[6px] px-4 py-5 sm:px-9 sm:py-8 relative shadow-[0_6px_20px_rgba(14,29,42,0.08)] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isOpen ? 'translate-y-0' : '-translate-y-1.5'
               } ${lockMinHeight ? 'lg:min-h-[156px]' : ''}`}
             >
@@ -169,9 +169,9 @@ const ExpandableTray: React.FC<ExpandableTrayProps> = ({
                 onClick={onClose}
                 tabIndex={isOpen ? 0 : -1}
                 aria-label="Close panel"
-                className="absolute top-4 right-4 p-1.5 text-[#64748B] hover:text-[#0e1d2a] transition-colors duration-200 cursor-pointer"
+                className="absolute top-3.5 right-3.5 lg:top-4 lg:right-4 p-1.5 text-[#64748B] hover:text-[#0e1d2a] transition-colors duration-200 cursor-pointer"
               >
-                <X className="w-5 h-5" strokeWidth={1.6} />
+                <X className="w-4 h-4 lg:w-5 lg:h-5" strokeWidth={1.6} />
               </button>
 
               {/* Smooth crossfade when switching among parallel Tier 3 groups */}
@@ -179,10 +179,17 @@ const ExpandableTray: React.FC<ExpandableTrayProps> = ({
                 <motion.div
                   key={renderedGroup.id}
                   initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 sm:gap-y-4 pr-6 sm:pr-8"
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.32, ease: EASE_SMOOTH },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -4,
+                    transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                  }}
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1.5 sm:gap-y-4 pr-7 sm:pr-8"
                 >
                   {renderedGroup.subSolutions.map((subName) => (
                     <button
@@ -190,7 +197,7 @@ const ExpandableTray: React.FC<ExpandableTrayProps> = ({
                       type="button"
                       tabIndex={isOpen ? 0 : -1}
                       onClick={() => onSelectSub(renderedGroup.id, subName)}
-                      className="group/item flex items-center gap-2.5 py-2 sm:py-0 text-left text-[14.5px] text-[#007B94] hover:text-[#0e1d2a] transition-colors duration-200 cursor-pointer"
+                      className="group/item flex items-center gap-2.5 py-1.5 sm:py-0 text-left text-[14px] sm:text-[14.5px] text-[#007B94] hover:text-[#0e1d2a] transition-colors duration-200 cursor-pointer"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#007B94]/75 group-hover/item:bg-[#00FFFF] group-hover/item:scale-110 transition-all duration-200 shrink-0" />
                       <span className="group-hover/item:translate-x-0.5 transition-transform duration-200">
@@ -248,7 +255,9 @@ export const OracleSolutionsExplorer: React.FC<OracleSolutionsExplorerProps> = (
     tier3Groups.find((g) => g.id === openGroupId) || null;
   const hasAnyOpen = openGroupId !== null;
 
-  // Renders an Oracle-style trigger button (clean white card when closed, SSG #0e1d2a when active)
+  // Renders an Oracle-style trigger button:
+  // Mobile (< lg): stacked uppercase tier eyebrow above title (eliminates awkward dash wrapping)
+  // Desktop (lg+): original single-line "Title — Tier" architectural bar
   const renderTriggerButton = (group: SolutionGroupArchitecture) => {
     const isOpen = openGroupId === group.id;
 
@@ -258,13 +267,32 @@ export const OracleSolutionsExplorer: React.FC<OracleSolutionsExplorerProps> = (
         type="button"
         onClick={() => toggleGroup(group.id)}
         aria-expanded={isOpen}
-        className={`w-full px-5 py-4 rounded-[6px] flex items-center justify-between gap-4 text-left transition-[background-color,color,box-shadow] duration-300 ease-out cursor-pointer ${
+        className={`w-full px-4 py-3.5 lg:px-5 lg:py-4 rounded-[6px] flex items-center justify-between gap-3 lg:gap-4 text-left transition-[background-color,color,box-shadow] duration-300 ease-out cursor-pointer ${
           isOpen
             ? 'bg-[#0e1d2a] text-white shadow-[0_6px_18px_rgba(14,29,42,0.22)]'
             : 'bg-white text-[#0e1d2a] hover:shadow-[0_4px_14px_rgba(14,29,42,0.08)]'
         }`}
       >
-        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
+        {/* Mobile (< lg): Clean stacked eyebrow + title (zero dash) */}
+        <div className="lg:hidden flex flex-col gap-0.5 min-w-0">
+          <span
+            className={`text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
+              isOpen ? 'text-[#00FFFF]' : 'text-[#007B94]'
+            }`}
+          >
+            {group.badge}
+          </span>
+          <span
+            className={`text-[14.5px] font-bold leading-snug tracking-[-0.01em] transition-colors duration-300 ${
+              isOpen ? 'text-white' : 'text-[#0e1d2a]'
+            }`}
+          >
+            {group.title}
+          </span>
+        </div>
+
+        {/* Desktop (lg+): Preserved horizontal Title — Badge layout */}
+        <div className="hidden lg:flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
           <span
             className={`text-[15px] font-bold tracking-[-0.01em] transition-colors duration-300 ${
               isOpen ? 'text-white' : 'text-[#0e1d2a]'
@@ -300,11 +328,11 @@ export const OracleSolutionsExplorer: React.FC<OracleSolutionsExplorerProps> = (
 
   return (
     <div
-      className={`rounded-[8px] p-3.5 sm:p-7 transition-colors duration-500 ease-out border border-[#D4E4EC] ${
+      className={`rounded-[8px] p-3 sm:p-5 lg:p-7 transition-colors duration-500 ease-out border border-[#D4E4EC] ${
         hasAnyOpen ? 'bg-[#5B768B]' : 'bg-[#EDF5F8]'
       }`}
     >
-      <div className="space-y-3 sm:space-y-3.5">
+      <div className="space-y-2.5 lg:space-y-3.5">
         {/* TIER 1: Enterprise Insight and Command Center - Decision */}
         <div>
           {renderTriggerButton(tier1Group)}
@@ -327,24 +355,61 @@ export const OracleSolutionsExplorer: React.FC<OracleSolutionsExplorerProps> = (
           />
         </div>
 
-        {/* TIER 3: 3 Parallel Value Chain Columns (Inline Accordion on < lg Mobile; Unified Smooth Tray on lg+ Desktop) */}
+        {/* TIER 3: 3 Parallel Value Chain Pillars */}
         <div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-3.5">
-            {tier3Groups.map((group) => (
-              <div key={group.id}>
-                {renderTriggerButton(group)}
-                <div className="lg:hidden">
-                  <ExpandableTray
-                    isOpen={openGroupId === group.id}
-                    group={openGroupId === group.id ? group : null}
-                    onClose={() => setOpenGroupId(null)}
-                    onSelectSub={handleSubSolutionClick}
-                  />
-                </div>
+          {/* Mobile (< lg): Unified single Value Chain tier block with 3 horizontal-swipe pillar tabs */}
+          <div className="lg:hidden">
+            <div className="bg-white rounded-[6px] p-3 border border-white/60">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#007B94] mb-2.5 px-0.5">
+                Value Chain
               </div>
-            ))}
+              <div className="flex items-stretch gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-3 px-3 scroll-px-3">
+                {tier3Groups.map((group) => {
+                  const isOpen = openGroupId === group.id;
+                  return (
+                    <button
+                      key={group.id}
+                      type="button"
+                      onClick={() => toggleGroup(group.id)}
+                      aria-expanded={isOpen}
+                      className={`shrink-0 snap-start w-[74%] sm:w-[44%] px-3.5 py-3 rounded-[4px] border text-left flex items-center justify-between gap-2.5 transition-colors duration-200 cursor-pointer ${
+                        isOpen
+                          ? 'bg-[#0e1d2a] border-[#0e1d2a] text-white'
+                          : 'bg-[#F4F8FA] border-[#DCE6EE] text-[#0e1d2a] active:bg-[#E8F2F6]'
+                      }`}
+                    >
+                      <span className="text-[13.5px] font-bold leading-snug">
+                        {group.title}
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${
+                          isOpen
+                            ? 'rotate-180 text-[#00FFFF]'
+                            : 'rotate-0 text-[#007B94]'
+                        }`}
+                        strokeWidth={2}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <ExpandableTray
+              isOpen={activeTier3Group !== null}
+              group={activeTier3Group}
+              onClose={() => setOpenGroupId(null)}
+              onSelectSub={handleSubSolutionClick}
+            />
           </div>
+
+          {/* Desktop (lg+): 3 Parallel Columns + Unified Smooth Tray */}
           <div className="hidden lg:block">
+            <div className="grid grid-cols-3 gap-3.5">
+              {tier3Groups.map((group) => (
+                <div key={group.id}>{renderTriggerButton(group)}</div>
+              ))}
+            </div>
             <ExpandableTray
               isOpen={activeTier3Group !== null}
               group={activeTier3Group}

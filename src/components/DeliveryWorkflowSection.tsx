@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CorporateDictionary } from '../data/translations';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface DeliveryWorkflowSectionProps {
   title: string;
@@ -17,6 +18,7 @@ export const DeliveryWorkflowSection: React.FC<DeliveryWorkflowSectionProps> = (
   surface = 'warm',
 }) => {
   const bgClass = surface === 'white' ? 'bg-white' : 'bg-[#F7F6F3]';
+  const mobileCardBg = surface === 'white' ? 'bg-[#FAF9F7]' : 'bg-white';
 
   return (
     <section className={`${bgClass} border-t border-[#E5E3DF] py-12 md:py-20`}>
@@ -25,27 +27,34 @@ export const DeliveryWorkflowSection: React.FC<DeliveryWorkflowSectionProps> = (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.45, ease: TECH_EASE }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: TECH_EASE }}
           className="mb-7 sm:mb-10"
         >
           <h2 className="oracle-h2 text-[#161513]">{title}</h2>
         </motion.div>
 
-        {/* Open, Borderless 3-Column Layout with Subtle Directional Step Line */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 lg:gap-14">
+        {/* Horizontal Swipe on Mobile (< md) · Open 3-Column Progression on Desktop (md+) */}
+        <MobileSwipeDeck
+          breakpoint="md"
+          desktopGridClassName="md:grid md:grid-cols-3 md:gap-10 lg:gap-14"
+          slideWidthClassName="w-[85%]"
+          mobileCardClassName={`${mobileCardBg} border border-[#E5E3DF] p-5 md:bg-transparent md:border-0 md:p-0`}
+          tone={surface === 'warm' ? 'warm' : 'light'}
+          ariaLabel={title}
+        >
           {stages.map((stage, idx) => (
             <motion.div
               key={stage.step}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{
-                duration: 0.45,
-                delay: idx * 0.08,
+                duration: 0.55,
+                delay: idx * 0.1,
                 ease: TECH_EASE,
               }}
-              className="group"
+              className="group h-full flex flex-col"
             >
               {/* Minimal step number + single light horizontal progression line */}
               <div className="flex items-center gap-4 mb-5">
@@ -84,7 +93,7 @@ export const DeliveryWorkflowSection: React.FC<DeliveryWorkflowSectionProps> = (
               </ul>
             </motion.div>
           ))}
-        </div>
+        </MobileSwipeDeck>
       </div>
     </section>
   );

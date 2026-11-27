@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CorporateDictionary, PageId } from '../data/translations';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface TechnologyPageProps {
   t: CorporateDictionary;
@@ -333,9 +334,9 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
           <div ref={heroCardLayerRef} className="will-change-transform">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38, ease: EASE_SMOOTH }}
+              transition={{ duration: 0.52, ease: EASE_SMOOTH }}
               className="relative max-w-[560px] bg-[#0e1d2a]/78 backdrop-blur-md p-6 sm:p-10 md:p-12"
             >
               {/* Subtle 1px Top Specular Reflection Edge */}
@@ -430,7 +431,7 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
                   <motion.div
                     layoutId="technology-active-tab"
                     className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#007B94]"
-                    transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                    transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                   />
                 )}
               </button>
@@ -441,58 +442,82 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentTab.id}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.32, ease: EASE_SMOOTH },
+            }}
+            exit={{
+              opacity: 0,
+              y: -4,
+              transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+            }}
             className="space-y-6 sm:space-y-8"
           >
             {/* Overview Header Panel */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-              <div className="lg:col-span-8 redwood-panel p-6 sm:p-8">
-                <div className="oracle-eyebrow text-[#007B94] mb-1.5">
-                  {currentTab.kicker}
-                </div>
-                <h2 className="oracle-h2 text-[#161513]">
-                  {currentTab.heading}
-                </h2>
-                <div className="w-10 h-[2px] bg-[#007B94] my-4" />
-                <p className="oracle-body text-[#3F3C38]">
-                  {currentTab.summary}
-                </p>
+            <div className="redwood-panel p-6 sm:p-8">
+              <div className="oracle-eyebrow text-[#007B94] mb-1.5">
+                {currentTab.kicker}
               </div>
-
-              <div className="lg:col-span-4 bg-[#0e1d2a] p-6 sm:p-7 text-white space-y-4">
-                <div className="oracle-eyebrow text-[#70CDDD]">
-                  {isVi
-                    ? 'ĐỘI NGŨ KỸ THUẬT & TƯ VẤN SSG'
-                    : 'SSG ENGINEERING & ADVISORY TEAM'}
-                </div>
-                <p className="oracle-body text-[#D5E1EC]">
-                  {isVi
-                    ? '50+ Chuyên gia Tư vấn Giải pháp & 30+ Kỹ thuật viên chuyên sâu sẵn sàng thiết kế kiến trúc phù hợp nhất.'
-                    : '50+ Solution Consultants & 30+ Engineers ready to architect your enterprise platform.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about', 'contact')}
-                  className="group flexport-btn w-full inline-flex items-center justify-center gap-2.5 text-white bg-[#C74634] hover:bg-[#A93828] transition-colors cursor-pointer"
-                >
-                  <span>{t.nav.cta}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </button>
-              </div>
+              <h2 className="oracle-h2 text-[#161513]">
+                {currentTab.heading}
+              </h2>
+              <div className="w-10 h-[2px] bg-[#007B94] my-4" />
+              <p className="oracle-body text-[#3F3C38] max-w-3xl">
+                {currentTab.summary}
+              </p>
             </div>
 
-            {/* Interactive Architectural Technology Grid with Cursor Spotlight & Hairline Sweep */}
+            {/* Mobile (< sm): Compact 2-Row Paired Horizontal Swipe Deck */}
+            <div className="sm:hidden">
+              <MobileSwipeDeck
+                breakpoint="sm"
+                desktopGridClassName="sm:hidden"
+                slideWidthClassName="w-[82%]"
+                resetKey={currentTab.id}
+                tone="warm"
+                ariaLabel={currentTab.heading}
+              >
+                {Array.from(
+                  { length: Math.ceil(currentTab.items.length / 2) },
+                  (_, pairIdx) => {
+                    const firstIdx = pairIdx * 2;
+                    const pairItems = currentTab.items.slice(firstIdx, firstIdx + 2);
+                    return (
+                      <div
+                        key={`pair-${pairIdx}`}
+                        className="flex flex-col border border-[#E5E3DF] bg-white divide-y divide-[#E5E3DF] h-full"
+                      >
+                        {pairItems.map((item) => (
+                          <div
+                            key={item.name}
+                            className="p-4 flex-1 flex flex-col justify-start"
+                          >
+                            <h4 className="text-[15.5px] font-semibold text-[#161513] leading-snug">
+                              {item.name}
+                            </h4>
+                            <p className="text-[13px] text-[#59554E] mt-1 leading-[1.5]">
+                              {item.tag}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  }
+                )}
+              </MobileSwipeDeck>
+            </div>
+
+            {/* Tablet & Desktop (sm+): Interactive Architectural Technology Grid with Cursor Spotlight */}
             <div
               ref={techGridRef}
               onMouseMove={handleGridMouseMove}
               onMouseLeave={handleGridMouseLeave}
-              className="group/grid relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E5E3DF] bg-white overflow-hidden"
+              className="hidden sm:grid group/grid relative sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E5E3DF] bg-white overflow-hidden"
             >
               {/* Soft JS-tracked radial ambient sheen following the cursor */}
               <div
@@ -512,8 +537,8 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.28,
-                    delay: idx * 0.025,
+                    duration: 0.4,
+                    delay: Math.min(idx * 0.03, 0.24),
                     ease: EASE_SMOOTH,
                   }}
                   className="group/cell relative p-5 sm:p-7 border-r border-b border-[#E5E3DF] bg-white/95 transition-colors duration-200 ease-out hover:bg-[#FAFDFE]"
@@ -540,6 +565,30 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            {/* Bottom Consultation Anchor Bar (Consistent with Services, Solutions & Case Studies) */}
+            <div className="bg-[#0e1d2a] p-6 sm:p-8 lg:p-10 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="oracle-eyebrow text-[#70CDDD]">
+                  {isVi
+                    ? 'ĐỘI NGŨ KỸ THUẬT & TƯ VẤN SSG'
+                    : 'SSG ENGINEERING & ADVISORY TEAM'}
+                </div>
+                <p className="oracle-body text-[#D5E1EC]">
+                  {isVi
+                    ? '50+ Chuyên gia Tư vấn Giải pháp & 30+ Kỹ thuật viên chuyên sâu sẵn sàng thiết kế kiến trúc phù hợp nhất.'
+                    : '50+ Solution Consultants & 30+ Engineers ready to architect your enterprise platform.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('about', 'contact')}
+                className="group flexport-btn w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 text-white bg-[#C74634] hover:bg-[#A93828] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>{t.nav.cta}</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
             </div>
           </motion.div>
         </AnimatePresence>

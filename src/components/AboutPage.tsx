@@ -3,6 +3,8 @@ import { ArrowRight, CheckCircle2, ChevronDown, Mail, Phone } from 'lucide-react
 import { AnimatePresence, motion } from 'motion/react';
 import { CorporateDictionary, PageId } from '../data/translations';
 import { SsgLogo } from './SsgBrandElements';
+import { useCms } from '../context/CmsContext';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface AboutPageProps {
   t: CorporateDictionary;
@@ -16,12 +18,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   t,
   initialTabId,
 }) => {
+  const { submitLead } = useCms();
   const isVi = t.nav.home === 'Trang chủ';
 
   const [activeTabId, setActiveTabId] = useState<string>(
     initialTabId && t.aboutPage.tabs.some((tab) => tab.id === initialTabId)
       ? initialTabId
       : t.aboutPage.tabs[0].id
+  );
+  const [activeOffice, setActiveOffice] = useState<'hcm' | 'hn'>(
+    initialTabId === 'hn-office' ? 'hn' : 'hcm'
   );
 
   const heroSectionRef = useRef<HTMLElement | null>(null);
@@ -60,6 +66,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       initialTabId === 'rfp-form' ||
       t.contactPage.fields.inquiryOptions.includes(initialTabId)
     ) {
+      if (initialTabId === 'hn-office') {
+        setActiveOffice('hn');
+      } else if (initialTabId === 'hcm-office') {
+        setActiveOffice('hcm');
+      }
       if (t.contactPage.fields.inquiryOptions.includes(initialTabId)) {
         setFormState((prev) => ({ ...prev, inquiryType: initialTabId }));
       }
@@ -167,6 +178,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
+      void submitLead({
+        fullName: formState.fullName,
+        titleRole: formState.titleRole,
+        companyName: formState.companyName,
+        email: formState.email,
+        phone: formState.phone,
+        inquiryType: formState.inquiryType,
+        details: formState.details,
+        sourcePage: isVi ? 'Website · Form Liên hệ (VI)' : 'Website · Contact Form (EN)',
+      });
       setSubmitted(true);
     }
   };
@@ -211,9 +232,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
           <div ref={heroCardLayerRef} className="will-change-transform">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38, ease: EASE_SMOOTH }}
+              transition={{ duration: 0.52, ease: EASE_SMOOTH }}
               className="relative max-w-[560px] bg-[#0e1d2a]/78 backdrop-blur-md p-6 sm:p-10 md:p-12"
             >
               {/* Subtle 1px Top Specular Edge */}
@@ -299,7 +320,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <motion.div
                     layoutId="about-active-tab"
                     className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#007B94]"
-                    transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                    transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                   />
                 )}
               </button>
@@ -317,13 +338,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
       {/* Section 1: About SSG Profile Tabs */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentTab.id}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.32, ease: EASE_SMOOTH },
+            }}
+            exit={{
+              opacity: 0,
+              y: -4,
+              transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+            }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start mb-8 sm:mb-10">
               <div className="lg:col-span-8 redwood-panel p-6 sm:p-8 space-y-4">
@@ -428,10 +456,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                             key={idx}
                             initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
+                            viewport={{ once: true, amount: 0.18 }}
                             transition={{
-                              duration: 0.36,
-                              delay: idx * 0.04,
+                              duration: 0.52,
+                              delay: Math.min(idx * 0.05, 0.25),
                               ease: EASE_SMOOTH,
                             }}
                             className="group relative grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline py-6 md:py-7 border-b border-[#E5E3DF]"
@@ -471,39 +499,49 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="pt-10 md:pt-12 border-t border-[#E5E3DF] grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
-                  {currentTab.structuredItems.map((item, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.25 }}
-                      transition={{
-                        duration: 0.36,
-                        delay: idx * 0.06,
-                        ease: EASE_SMOOTH,
-                      }}
-                      className="group"
-                    >
-                      <div className="flex items-center gap-4 mb-5">
-                        <span className="text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[#007B94] tabular-nums shrink-0">
-                          {item.label}
-                        </span>
-                        <div className="relative flex-1 h-[1px] bg-[#E5E3DF] overflow-hidden">
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-[#007B94] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
-                          />
+                <div className="pt-10 md:pt-12 border-t border-[#E5E3DF]">
+                  <MobileSwipeDeck
+                    breakpoint="md"
+                    desktopGridClassName="md:grid md:grid-cols-3 md:gap-10 lg:gap-14"
+                    slideWidthClassName="w-[85%]"
+                    mobileCardClassName="bg-white border border-[#E5E3DF] p-5 md:bg-transparent md:border-0 md:p-0"
+                    resetKey={currentTab.id}
+                    tone="warm"
+                    ariaLabel={currentTab.heading}
+                  >
+                    {currentTab.structuredItems.map((item, idx) => (
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.01 }}
+                        transition={{
+                          duration: 0.52,
+                          delay: Math.min(idx * 0.08, 0.24),
+                          ease: EASE_SMOOTH,
+                        }}
+                        className="group h-full"
+                      >
+                        <div className="flex items-center gap-4 mb-5">
+                          <span className="text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[#007B94] tabular-nums shrink-0">
+                            {item.label}
+                          </span>
+                          <div className="relative flex-1 h-[1px] bg-[#E5E3DF] overflow-hidden">
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 bg-[#007B94] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
+                            />
+                          </div>
                         </div>
-                      </div>
-                      <h4 className="text-[19px] font-semibold text-[#161513] tracking-tight mb-2 transition-colors duration-200 group-hover:text-[#007B94]">
-                        {item.title}
-                      </h4>
-                      <p className="text-[14px] text-[#59554E] leading-[1.65]">
-                        {item.description}
-                      </p>
-                    </motion.div>
-                  ))}
+                        <h4 className="text-[19px] font-semibold text-[#161513] tracking-tight mb-2 transition-colors duration-200 group-hover:text-[#007B94]">
+                          {item.title}
+                        </h4>
+                        <p className="text-[14px] text-[#59554E] leading-[1.65]">
+                          {item.description}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </MobileSwipeDeck>
                 </div>
               ))}
           </motion.div>
@@ -513,34 +551,126 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Section 2: Modern Editorial Contact & Office Directory */}
       <section
         id="about-contact-section"
-        className="bg-white border-t border-[#E5E3DF] py-12 md:py-24 scroll-mt-16"
+        className="bg-white border-t border-[#E5E3DF] py-10 md:py-24 scroll-mt-16"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            {/* Left Column: Open Editorial Office Directory */}
-            <div className="lg:col-span-5 space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+            {/* Left Column on Desktop (Below Form on Mobile): Office Directory */}
+            <div className="order-2 lg:order-1 lg:col-span-5 space-y-5 lg:space-y-10">
               <div>
-                <div className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#007B94] mb-3">
+                <div className="text-[11.5px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#007B94] mb-2 sm:mb-3">
                   {isVi ? 'LIÊN HỆ & VĂN PHÒNG' : 'CONTACT & OFFICES'}
                 </div>
-                <h2 className="oracle-h2 text-[#161513] text-balance">
+                <h2 className="oracle-h2 text-[#161513]">
                   {t.contactPage.directoryTitle}
                 </h2>
-                <p className="text-[14.5px] text-[#59554E] leading-[1.65] mt-3.5 max-w-[38ch]">
+                <p className="text-[14px] sm:text-[14.5px] text-[#59554E] leading-[1.6] mt-2 sm:mt-3.5 max-w-[38ch]">
                   {t.contactPage.formDesc}
                 </p>
               </div>
 
-              {/* Open Hairline Office Ledger */}
-              <div className="border-t border-[#E5E3DF]">
-                {/* 01 · Ho Chi Minh City HQ */}
+              {/* Mobile (< lg): Compact 2-Tab Office Card with 1-Tap Call / Email */}
+              <div className="lg:hidden border border-[#E5E3DF] bg-[#FAF9F7]">
+                <div className="grid grid-cols-2 border-b border-[#E5E3DF] bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setActiveOffice('hcm')}
+                    className={`py-3 px-3 text-[13px] font-semibold text-center transition-colors cursor-pointer relative ${
+                      activeOffice === 'hcm'
+                        ? 'text-[#0e1d2a] bg-[#FAF9F7]'
+                        : 'text-[#6B665E]'
+                    }`}
+                  >
+                    {isVi ? 'TP. Hồ Chí Minh' : 'Ho Chi Minh City'}
+                    {activeOffice === 'hcm' && (
+                      <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#007B94]" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveOffice('hn')}
+                    className={`py-3 px-3 text-[13px] font-semibold text-center border-l border-[#E5E3DF] transition-colors cursor-pointer relative ${
+                      activeOffice === 'hn'
+                        ? 'text-[#0e1d2a] bg-[#FAF9F7]'
+                        : 'text-[#6B665E]'
+                    }`}
+                  >
+                    {isVi ? 'Hà Nội' : 'Hanoi'}
+                    {activeOffice === 'hn' && (
+                      <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#007B94]" />
+                    )}
+                  </button>
+                </div>
+
+                {(() => {
+                  const office =
+                    activeOffice === 'hcm'
+                      ? t.contactPage.hcmOffice
+                      : t.contactPage.hnOffice;
+                  const roleLabel =
+                    activeOffice === 'hcm'
+                      ? isVi
+                        ? 'Trụ sở chính'
+                        : 'Headquarters'
+                      : isVi
+                      ? 'Văn phòng miền Bắc'
+                      : 'Northern Office';
+
+                  return (
+                    <div className="p-4 space-y-3.5">
+                      <div>
+                        <div className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#007B94] mb-1">
+                          {roleLabel}
+                        </div>
+                        <h4 className="text-[15.5px] font-semibold text-[#161513] leading-snug">
+                          {office.name}
+                        </h4>
+                        <p className="text-[13.5px] text-[#59554E] leading-[1.55] mt-1">
+                          {office.address}
+                        </p>
+                      </div>
+
+                      {/* 1-Tap Direct Action Buttons (Zero Truncation on Any Screen Width) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <a
+                          href={`tel:${office.phone.replace(/[^+\d]/g, '')}`}
+                          className="min-h-[40px] px-3.5 py-2 bg-white border border-[#DCE4EE] active:bg-[#F2F7F9] inline-flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0e1d2a] tabular-nums"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-[#007B94] shrink-0" />
+                          <span>{office.phone}</span>
+                        </a>
+                        <a
+                          href={`mailto:${office.email}`}
+                          className="min-h-[40px] px-3.5 py-2 bg-white border border-[#DCE4EE] active:bg-[#F2F7F9] inline-flex items-center gap-2.5 text-[13.5px] font-semibold text-[#0e1d2a] break-all"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#007B94] shrink-0" />
+                          <span>{office.email}</span>
+                        </a>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#E5E3DF] text-[12.5px] text-[#59554E] leading-relaxed">
+                        <span className="font-semibold text-[#161513]">
+                          {t.contactPage.workingHoursLabel}:{' '}
+                        </span>
+                        <span className="tabular-nums">
+                          {t.contactPage.workingHoursValue}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+
+              {/* Desktop (lg+): Open Hairline Office Ledger */}
+              <div className="hidden lg:block border-t border-[#E5E3DF]">
+                {/* Ho Chi Minh City HQ */}
                 <div className="group relative py-6 border-b border-[#E5E3DF]">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute top-[-1px] left-0 right-0 h-[1.5px] bg-[#007B94] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
                   />
                   <div className="text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[#007B94] mb-1.5">
-                    {isVi ? '01 · Trụ sở chính' : '01 · Headquarters'}
+                    {isVi ? 'Trụ sở chính' : 'Headquarters'}
                   </div>
                   <h4 className="text-[17px] font-semibold text-[#161513] tracking-tight">
                     {t.contactPage.hcmOffice.name}
@@ -566,14 +696,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </div>
                 </div>
 
-                {/* 02 · Hanoi Office */}
+                {/* Hanoi Office */}
                 <div className="group relative py-6 border-b border-[#E5E3DF]">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute top-[-1px] left-0 right-0 h-[1.5px] bg-[#007B94] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
                   />
                   <div className="text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[#007B94] mb-1.5">
-                    {isVi ? '02 · Văn phòng miền Bắc' : '02 · Northern Office'}
+                    {isVi ? 'Văn phòng miền Bắc' : 'Northern Office'}
                   </div>
                   <h4 className="text-[17px] font-semibold text-[#161513] tracking-tight">
                     {t.contactPage.hnOffice.name}
@@ -611,29 +741,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Clean Architectural Consultation & RFP Form */}
-            <div className="lg:col-span-7">
-              <div className="bg-[#FAF9F7] p-5 sm:p-10 md:p-12">
-                <div className="pb-6 mb-7 border-b border-[#E5E3DF]">
-                  <h3 className="text-[22px] sm:text-[25px] font-semibold text-[#161513] tracking-tight leading-[1.25]">
+            {/* Right Column on Desktop (First on Mobile): Clean Architectural Consultation & RFP Form */}
+            <div className="order-1 lg:order-2 lg:col-span-7">
+              <div className="bg-[#FAF9F7] border border-[#E5E3DF] lg:border-0 p-4 sm:p-10 md:p-12">
+                <div className="pb-4 mb-5 sm:pb-6 sm:mb-7 border-b border-[#E5E3DF]">
+                  <h3 className="text-[20px] sm:text-[25px] font-semibold text-[#161513] tracking-tight leading-[1.25]">
                     {t.contactPage.formTitle}
                   </h3>
-                  <p className="text-[14px] text-[#59554E] mt-2 leading-[1.6]">
+                  <p className="text-[13.5px] sm:text-[14px] text-[#59554E] mt-1.5 sm:mt-2 leading-[1.55]">
                     {isVi
                       ? 'Đội ngũ chuyên gia SSG sẽ tiếp nhận và phản hồi trong vòng 24 giờ làm việc.'
                       : 'Our advisory team will review your request and respond within 24 business hours.'}
                   </p>
                 </div>
 
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {submitted ? (
                     <motion.div
                       key="submitted"
                       initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2, ease: EASE_SMOOTH }}
-                      className="py-10 px-6 sm:px-8 bg-white border border-[#E5E3DF] space-y-4"
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        transition: { duration: 0.32, ease: EASE_SMOOTH },
+                      }}
+                      exit={{
+                        opacity: 0,
+                        y: -4,
+                        transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                      }}
+                      className="py-8 px-5 sm:py-10 sm:px-8 bg-white border border-[#E5E3DF] space-y-4"
                     >
                       <div className="inline-flex items-center gap-2.5 text-[#007B94]">
                         <CheckCircle2 className="w-5 h-5 shrink-0" />
@@ -641,17 +778,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                           {isVi ? 'Đã tiếp nhận yêu cầu' : 'Request Received'}
                         </span>
                       </div>
-                      <h4 className="text-[20px] font-semibold text-[#161513] tracking-tight">
+                      <h4 className="text-[19px] sm:text-[20px] font-semibold text-[#161513] tracking-tight">
                         {t.contactPage.confirmation.heading}
                       </h4>
-                      <p className="text-[14.5px] text-[#59554E] leading-[1.65]">
+                      <p className="text-[14px] sm:text-[14.5px] text-[#59554E] leading-[1.6]">
                         {t.contactPage.confirmation.body}
                       </p>
-                      <div className="pt-3">
+                      <div className="pt-2">
                         <button
                           type="button"
                           onClick={resetForm}
-                          className="flexport-btn text-white bg-[#0e1d2a] hover:bg-[#14233a] transition-colors cursor-pointer"
+                          className="flexport-btn w-full sm:w-auto text-white bg-[#0e1d2a] hover:bg-[#14233a] transition-colors cursor-pointer"
                         >
                           {t.contactPage.confirmation.newInquiry}
                         </button>
@@ -661,17 +798,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <motion.form
                       key="form"
                       initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
+                      animate={{
+                        opacity: 1,
+                        transition: { duration: 0.3, ease: EASE_SMOOTH },
+                      }}
+                      exit={{
+                        opacity: 0,
+                        transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                      }}
                       onSubmit={handleSubmit}
                       noValidate
-                      className="space-y-5"
+                      className="space-y-3.5 sm:space-y-5"
                     >
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                         <div>
                           <label
                             htmlFor="ssg-fullname"
-                            className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                            className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                           >
                             {t.contactPage.fields.fullName}{' '}
                             <span className="text-[#C74634]">*</span>
@@ -695,14 +838,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                                 }));
                               }
                             }}
-                            className={`w-full px-4 py-3 text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden ${
+                            className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 text-[15px] sm:text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden ${
                               errors.fullName
                                 ? 'border-[#C74634] focus:border-[#C74634]'
                                 : 'border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94]'
                             }`}
                           />
                           {errors.fullName && (
-                            <p className="mt-1.5 text-[12px] text-[#C74634]">
+                            <p className="mt-1 text-[12px] text-[#C74634]">
                               {isVi
                                 ? 'Vui lòng nhập họ và tên.'
                                 : 'Please enter your full name.'}
@@ -713,7 +856,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         <div>
                           <label
                             htmlFor="ssg-role"
-                            className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                            className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                           >
                             {t.contactPage.fields.titleRole}
                           </label>
@@ -732,7 +875,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                                 titleRole: e.target.value,
                               })
                             }
-                            className="w-full px-4 py-3 text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94] transition-colors focus:outline-hidden"
+                            className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 text-[15px] sm:text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94] transition-colors focus:outline-hidden"
                           />
                         </div>
                       </div>
@@ -740,7 +883,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       <div>
                         <label
                           htmlFor="ssg-company"
-                          className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                          className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                         >
                           {t.contactPage.fields.companyName}{' '}
                           <span className="text-[#C74634]">*</span>
@@ -766,14 +909,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                               }));
                             }
                           }}
-                          className={`w-full px-4 py-3 text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden ${
+                          className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 text-[15px] sm:text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden ${
                             errors.companyName
                               ? 'border-[#C74634] focus:border-[#C74634]'
                               : 'border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94]'
                           }`}
                         />
                         {errors.companyName && (
-                          <p className="mt-1.5 text-[12px] text-[#C74634]">
+                          <p className="mt-1 text-[12px] text-[#C74634]">
                             {isVi
                               ? 'Vui lòng nhập tên doanh nghiệp.'
                               : 'Please enter your company name.'}
@@ -781,11 +924,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         )}
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                         <div>
                           <label
                             htmlFor="ssg-email"
-                            className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                            className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                           >
                             {t.contactPage.fields.email}{' '}
                             <span className="text-[#C74634]">*</span>
@@ -807,14 +950,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                                 }));
                               }
                             }}
-                            className={`w-full px-4 py-3 text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden ${
+                            className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 text-[15px] sm:text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden ${
                               errors.email
                                 ? 'border-[#C74634] focus:border-[#C74634]'
                                 : 'border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94]'
                             }`}
                           />
                           {errors.email && (
-                            <p className="mt-1.5 text-[12px] text-[#C74634]">
+                            <p className="mt-1 text-[12px] text-[#C74634]">
                               {isVi
                                 ? 'Vui lòng nhập email công vụ hợp lệ.'
                                 : 'Please enter a valid work email.'}
@@ -825,7 +968,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         <div>
                           <label
                             htmlFor="ssg-phone"
-                            className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                            className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                           >
                             {t.contactPage.fields.phone}{' '}
                             <span className="text-[#C74634]">*</span>
@@ -847,14 +990,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                                 }));
                               }
                             }}
-                            className={`w-full px-4 py-3 text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden tabular-nums ${
+                            className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 text-[15px] sm:text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border transition-colors focus:outline-hidden tabular-nums ${
                               errors.phone
                                 ? 'border-[#C74634] focus:border-[#C74634]'
                                 : 'border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94]'
                             }`}
                           />
                           {errors.phone && (
-                            <p className="mt-1.5 text-[12px] text-[#C74634]">
+                            <p className="mt-1 text-[12px] text-[#C74634]">
                               {isVi
                                 ? 'Vui lòng nhập số điện thoại liên hệ.'
                                 : 'Please enter your phone number.'}
@@ -866,7 +1009,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       <div>
                         <label
                           htmlFor="ssg-inquiry"
-                          className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                          className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                         >
                           {t.contactPage.fields.inquiryType}
                         </label>
@@ -880,7 +1023,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                                 inquiryType: e.target.value,
                               })
                             }
-                            className="w-full appearance-none px-4 py-3 pr-10 text-[14.5px] text-[#161513] bg-white border border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94] transition-colors focus:outline-hidden cursor-pointer"
+                            className="w-full appearance-none px-3.5 py-2.5 sm:px-4 sm:py-3 pr-10 text-[15px] sm:text-[14.5px] text-[#161513] bg-white border border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94] transition-colors focus:outline-hidden cursor-pointer"
                           >
                             {t.contactPage.fields.inquiryOptions.map(
                               (opt, idx) => (
@@ -897,13 +1040,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       <div>
                         <label
                           htmlFor="ssg-details"
-                          className="block text-[12.5px] font-semibold text-[#161513] mb-2"
+                          className="block text-[12px] sm:text-[12.5px] font-semibold text-[#161513] mb-1.5 sm:mb-2"
                         >
                           {t.contactPage.fields.details}
                         </label>
                         <textarea
                           id="ssg-details"
-                          rows={4}
+                          rows={3}
                           placeholder={
                             isVi
                               ? 'Chia sẻ ngắn gọn quy mô nhân sự, hệ thống hiện tại hoặc mục tiêu dự án...'
@@ -916,11 +1059,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                               details: e.target.value,
                             })
                           }
-                          className="w-full px-4 py-3 text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94] transition-colors focus:outline-hidden resize-none"
+                          className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 sm:min-h-[112px] text-[15px] sm:text-[14.5px] text-[#161513] placeholder:text-[#9A958D] bg-white border border-[#E2DFD9] hover:border-[#C7C2B9] focus:border-[#007B94] transition-colors focus:outline-hidden resize-none"
                         />
                       </div>
 
-                      <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4">
+                      <div className="pt-2 sm:pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                         <button
                           type="submit"
                           className="group flexport-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 text-white bg-[#C74634] hover:bg-[#A93828] transition-colors cursor-pointer"
@@ -928,7 +1071,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                           <span>{t.contactPage.fields.submit}</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                         </button>
-                        <span className="text-[12.5px] text-[#7B766E]">
+                        <span className="text-[12px] sm:text-[12.5px] text-[#7B766E] text-center sm:text-left">
                           {isVi
                             ? 'Thông tin doanh nghiệp được bảo mật tuyệt đối.'
                             : 'All enterprise inquiries remain strictly confidential.'}

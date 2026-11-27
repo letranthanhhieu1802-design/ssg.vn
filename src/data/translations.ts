@@ -250,6 +250,7 @@ export interface CorporateDictionary {
     solutionsTitle: string;
     contactTitle: string;
     copyright: string;
+    companyProfilePdfUrl?: string;
   };
 }
 
@@ -1433,6 +1434,7 @@ export const corporateContent: Record<Language, CorporateDictionary> = {
       solutionsTitle: '6 Nhóm Giải pháp',
       contactTitle: 'Văn phòng',
       copyright: '© 2007 – 2026 Công ty Cổ phần Giải pháp Quản lý SSG (ssg.vn).',
+      companyProfilePdfUrl: '/assets/aistudio/SSG_Profile_9694e57a.pdf',
     },
   },
   en: {
@@ -2614,6 +2616,7 @@ export const corporateContent: Record<Language, CorporateDictionary> = {
       solutionsTitle: '6 Solution Groups',
       contactTitle: 'Offices',
       copyright: '© 2007 – 2026 SSG Management Solution JSC (ssg.vn).',
+      companyProfilePdfUrl: '/assets/aistudio/SSG_Profile_9694e57a.pdf',
     },
   },
 };

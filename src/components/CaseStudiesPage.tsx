@@ -7,11 +7,14 @@ import {
   CaseStudyItem,
   CaseStudySectorId,
 } from '../data/caseStudies';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface CaseStudiesPageProps {
   lang: Language;
   t: CorporateDictionary;
+  customItems?: CaseStudyItem[];
   initialSubTab?: string;
+  onCaseUrlSync?: (caseId?: string) => void;
   onNavigate: (page: PageId, subTabId?: string) => void;
 }
 
@@ -20,11 +23,20 @@ const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
   lang,
   t,
+  customItems,
   initialSubTab,
+  onCaseUrlSync,
   onNavigate,
 }) => {
   const isVi = lang === 'vi';
-  const data = caseStudiesContent[lang];
+  const baseData = caseStudiesContent[lang];
+  const data = useMemo(
+    () => ({
+      ...baseData,
+      items: customItems ?? baseData.items,
+    }),
+    [baseData, customItems]
+  );
   const [activeSector, setActiveSector] = useState<CaseStudySectorId>('all');
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
 
@@ -148,6 +160,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
 
   const openCaseStudy = (id: string) => {
     setSelectedCaseId(id);
+    onCaseUrlSync?.(id);
     const el = document.getElementById('case-study-filter-bar');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -158,6 +171,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
 
   const closeCaseStudy = () => {
     setSelectedCaseId(null);
+    onCaseUrlSync?.(undefined);
     const el = document.getElementById('case-study-filter-bar');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -168,6 +182,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
 
   const scrollToCaseStudies = (sectorId?: CaseStudySectorId) => {
     setSelectedCaseId(null);
+    onCaseUrlSync?.(undefined);
     if (sectorId) {
       setActiveSector(sectorId);
     }
@@ -203,9 +218,9 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
           <div ref={heroCardLayerRef} className="will-change-transform">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38, ease: EASE_SMOOTH }}
+              transition={{ duration: 0.52, ease: EASE_SMOOTH }}
               className="relative max-w-[560px] bg-[#0e1d2a]/78 backdrop-blur-md p-6 sm:p-10 md:p-12"
             >
               {/* Subtle 1px Top Specular Edge */}
@@ -325,7 +340,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                       <motion.div
                         layoutId="case-study-sector-tab"
                         className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#007B94]"
-                        transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                        transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       />
                     )}
                   </button>
@@ -338,7 +353,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
 
       {/* Main Content Area */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {selectedCase ? (
             /* =================================================================
                DETAILED EXECUTIVE CASE STUDY READER VIEW
@@ -346,9 +361,16 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             <motion.article
               key={`detail-${selectedCase.id}`}
               initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.32, ease: EASE_SMOOTH },
+              }}
+              exit={{
+                opacity: 0,
+                y: -4,
+                transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+              }}
               className="space-y-12"
             >
               {/* Top Hero Split: Visual + Metadata & Key Metrics */}
@@ -367,12 +389,16 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#007B94] mb-3">
                       <span>{selectedCase.sectorLabel}</span>
-                      <span aria-hidden="true" className="text-[#C8C3BC]">
-                        ·
-                      </span>
-                      <span className="text-[#59554E]">
-                        {selectedCase.deploymentScale}
-                      </span>
+                      {selectedCase.deploymentScale && (
+                        <>
+                          <span aria-hidden="true" className="text-[#C8C3BC]">
+                            ·
+                          </span>
+                          <span className="text-[#59554E]">
+                            {selectedCase.deploymentScale}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <h2 className="oracle-h2 text-[#0e1d2a] [text-wrap:balance] mb-4">
@@ -410,101 +436,111 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
               </div>
 
               {/* Full-Width Quantified Impact KPI Strip */}
-              <div className="bg-[#0e1d2a] text-white p-6 sm:p-8 lg:p-10">
-                <div className="oracle-eyebrow text-[#70CDDD] mb-5 sm:mb-6">
-                  {data.impactHeading}
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
-                  {selectedCase.metrics.map((metric, idx) => (
-                    <div
-                      key={idx}
-                      className="pt-4 border-t border-white/15 space-y-1.5 sm:space-y-2"
-                    >
-                      <div className="text-[30px] sm:text-[36px] md:text-[42px] font-medium tracking-[-0.025em] leading-none text-white tabular-nums">
-                        {metric.value}
+              {selectedCase.metrics.length > 0 && (
+                <div className="bg-[#0e1d2a] text-white p-6 sm:p-8 lg:p-10">
+                  <div className="oracle-eyebrow text-[#70CDDD] mb-5 sm:mb-6">
+                    {data.impactHeading}
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+                    {selectedCase.metrics.map((metric, idx) => (
+                      <div
+                        key={idx}
+                        className="pt-4 border-t border-white/15 space-y-1.5 sm:space-y-2"
+                      >
+                        <div className="text-[30px] sm:text-[36px] md:text-[42px] font-medium tracking-[-0.025em] leading-none text-white tabular-nums">
+                          {metric.value}
+                        </div>
+                        <div className="text-[13.5px] sm:text-[14px] text-[#B8C7D6] leading-[1.5]">
+                          {metric.label}
+                        </div>
                       </div>
-                      <div className="text-[13.5px] sm:text-[14px] text-[#B8C7D6] leading-[1.5]">
-                        {metric.label}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* 2-Column Editorial Narrative + Technical Scope */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 {/* Left 8 Cols: Challenge & Solution */}
                 <div className="lg:col-span-8 space-y-10">
-                  <section className="space-y-4">
-                    <h3 className="oracle-h3 text-[#0e1d2a]">
-                      01. {data.challengeHeading}
-                    </h3>
-                    <div className="w-10 h-[2px] bg-[#007B94]" />
-                    <ul className="space-y-4 pt-1">
-                      {selectedCase.challenge.map((point, idx) => (
-                        <li
-                          key={idx}
-                          className="oracle-body text-[#3F3C38] pb-4 border-b border-[#E5E3DF] last:border-b-0 last:pb-0"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                  {selectedCase.challenge.length > 0 && (
+                    <section className="space-y-4">
+                      <h3 className="oracle-h3 text-[#0e1d2a]">
+                        01. {data.challengeHeading}
+                      </h3>
+                      <div className="w-10 h-[2px] bg-[#007B94]" />
+                      <ul className="space-y-4 pt-1">
+                        {selectedCase.challenge.map((point, idx) => (
+                          <li
+                            key={idx}
+                            className="oracle-body text-[#3F3C38] pb-4 border-b border-[#E5E3DF] last:border-b-0 last:pb-0"
+                          >
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
 
-                  <section className="space-y-4">
-                    <h3 className="oracle-h3 text-[#0e1d2a]">
-                      02. {data.solutionHeading}
-                    </h3>
-                    <div className="w-10 h-[2px] bg-[#007B94]" />
-                    <ul className="space-y-4 pt-1">
-                      {selectedCase.solution.map((point, idx) => (
-                        <li
-                          key={idx}
-                          className="oracle-body text-[#3F3C38] pb-4 border-b border-[#E5E3DF] last:border-b-0 last:pb-0"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                  {selectedCase.solution.length > 0 && (
+                    <section className="space-y-4">
+                      <h3 className="oracle-h3 text-[#0e1d2a]">
+                        02. {data.solutionHeading}
+                      </h3>
+                      <div className="w-10 h-[2px] bg-[#007B94]" />
+                      <ul className="space-y-4 pt-1">
+                        {selectedCase.solution.map((point, idx) => (
+                          <li
+                            key={idx}
+                            className="oracle-body text-[#3F3C38] pb-4 border-b border-[#E5E3DF] last:border-b-0 last:pb-0"
+                          >
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
 
-                  <section className="space-y-4">
-                    <h3 className="oracle-h3 text-[#0e1d2a]">
-                      03. {data.outcomesHeading}
-                    </h3>
-                    <div className="w-10 h-[2px] bg-[#007B94]" />
-                    <ul className="space-y-3.5 pt-1">
-                      {selectedCase.outcomes.map((out, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-3 oracle-body text-[#161513]"
-                        >
-                          <Check className="w-4 h-4 text-[#007B94] shrink-0 mt-1.5" />
-                          <span>{out}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                  {selectedCase.outcomes.length > 0 && (
+                    <section className="space-y-4">
+                      <h3 className="oracle-h3 text-[#0e1d2a]">
+                        03. {data.outcomesHeading}
+                      </h3>
+                      <div className="w-10 h-[2px] bg-[#007B94]" />
+                      <ul className="space-y-3.5 pt-1">
+                        {selectedCase.outcomes.map((out, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-3 oracle-body text-[#161513]"
+                          >
+                            <Check className="w-4 h-4 text-[#007B94] shrink-0 mt-1.5" />
+                            <span>{out}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
                 </div>
 
                 {/* Right 4 Cols: Architecture Scope & Advisory CTA */}
                 <aside className="lg:col-span-4 space-y-6">
-                  <div className="bg-white border border-[#E5E3DF] p-7 space-y-4">
-                    <div className="oracle-eyebrow text-[#007B94]">
-                      {data.scopeHeading}
+                  {selectedCase.architectureModules.length > 0 && (
+                    <div className="bg-white border border-[#E5E3DF] p-7 space-y-4">
+                      <div className="oracle-eyebrow text-[#007B94]">
+                        {data.scopeHeading}
+                      </div>
+                      <ul className="divide-y divide-[#EFECE7]">
+                        {selectedCase.architectureModules.map((mod, idx) => (
+                          <li
+                            key={idx}
+                            className="py-3 first:pt-1 last:pb-0 text-[14px] text-[#0e1d2a] font-medium leading-[1.45]"
+                          >
+                            {mod}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="divide-y divide-[#EFECE7]">
-                      {selectedCase.architectureModules.map((mod, idx) => (
-                        <li
-                          key={idx}
-                          className="py-3 first:pt-1 last:pb-0 text-[14px] text-[#0e1d2a] font-medium leading-[1.45]"
-                        >
-                          {mod}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  )}
 
                   <div className="bg-[#0e1d2a] text-white p-7 space-y-4">
                     <h4 className="text-[20px] font-medium leading-[1.3] text-white">
@@ -533,13 +569,20 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                   <h3 className="oracle-h3 text-[#0e1d2a]">
                     {data.relatedHeading}
                   </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <MobileSwipeDeck
+                    breakpoint="md"
+                    desktopGridClassName="md:grid md:grid-cols-2 md:gap-6"
+                    slideWidthClassName="w-[86%]"
+                    resetKey={selectedCase.id}
+                    tone="warm"
+                    ariaLabel={data.relatedHeading}
+                  >
                     {relatedItems.map((rel) => (
                       <button
                         key={rel.id}
                         type="button"
                         onClick={() => openCaseStudy(rel.id)}
-                        className="group text-left bg-white border border-[#E5E3DF] hover:border-[#0e1d2a] p-7 transition-colors flex flex-col justify-between gap-5 cursor-pointer"
+                        className="group text-left bg-white border border-[#E5E3DF] hover:border-[#0e1d2a] p-6 sm:p-7 transition-colors flex flex-col justify-between gap-5 cursor-pointer h-full w-full"
                       >
                         <div className="space-y-2.5">
                           <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#59554E]">
@@ -549,7 +592,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                             <span aria-hidden="true">·</span>
                             <span>{rel.platform}</span>
                           </div>
-                          <h4 className="text-[19px] font-medium text-[#0e1d2a] leading-[1.35] group-hover:text-[#007B94] transition-colors">
+                          <h4 className="text-[18px] sm:text-[19px] font-medium text-[#0e1d2a] leading-[1.35] group-hover:text-[#007B94] transition-colors">
                             {rel.title}
                           </h4>
                         </div>
@@ -559,7 +602,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                         </div>
                       </button>
                     ))}
-                  </div>
+                  </MobileSwipeDeck>
                 </div>
               )}
             </motion.article>
@@ -570,9 +613,16 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             <motion.div
               key={`list-${activeSector}`}
               initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.32, ease: EASE_SMOOTH },
+              }}
+              exit={{
+                opacity: 0,
+                y: -4,
+                transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+              }}
               className="space-y-10"
             >
               {/* Featured Lead Case Study (12-Column Editorial Split) */}
@@ -638,13 +688,20 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                 </div>
               )}
 
-              {/* Remaining Case Studies Architectural Grid */}
+              {/* Remaining Case Studies Architectural Grid (Horizontal Swipe on Mobile) */}
               {gridItems.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <MobileSwipeDeck
+                  breakpoint="md"
+                  desktopGridClassName="md:grid md:grid-cols-2 md:gap-8"
+                  slideWidthClassName="w-[86%]"
+                  resetKey={activeSector}
+                  tone="warm"
+                  ariaLabel={data.pageTitle}
+                >
                   {gridItems.map((item) => (
                     <article
                       key={item.id}
-                      className="group bg-white border border-[#E5E3DF] hover:border-[#0e1d2a]/40 transition-colors flex flex-col"
+                      className="group bg-white border border-[#E5E3DF] hover:border-[#0e1d2a]/40 transition-colors flex flex-col h-full"
                     >
                       <button
                         type="button"
@@ -669,7 +726,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                             <span>{item.platform}</span>
                           </div>
 
-                          <h3 className="text-[21px] font-medium text-[#0e1d2a] leading-[1.3] tracking-[-0.015em] [text-wrap:balance]">
+                          <h3 className="text-[19px] sm:text-[21px] font-medium text-[#0e1d2a] leading-[1.3] tracking-[-0.015em] [text-wrap:balance]">
                             <button
                               type="button"
                               onClick={() => openCaseStudy(item.id)}
@@ -689,7 +746,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                           <div className="grid grid-cols-2 gap-4">
                             {item.metrics.slice(0, 2).map((m, idx) => (
                               <div key={idx}>
-                                <div className="text-[22px] font-medium text-[#0e1d2a] tracking-[-0.02em] leading-none tabular-nums">
+                                <div className="text-[20px] sm:text-[22px] font-medium text-[#0e1d2a] tracking-[-0.02em] leading-none tabular-nums">
                                   {m.value}
                                 </div>
                                 <div className="text-[12px] text-[#59554E] mt-1 leading-[1.4]">
@@ -711,7 +768,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                       </div>
                     </article>
                   ))}
-                </div>
+                </MobileSwipeDeck>
               )}
 
               {/* Bottom Consultation Strip */}

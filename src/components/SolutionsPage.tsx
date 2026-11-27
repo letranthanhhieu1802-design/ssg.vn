@@ -8,6 +8,7 @@ import { ClientLogoCell } from './ClientLogoSprite';
 import { OracleSolutionsExplorer } from './OracleSolutionsExplorer';
 import { DeliveryWorkflowSection } from './DeliveryWorkflowSection';
 import { MobileMasterSelector } from './MobileMasterSelector';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface SolutionsPageProps {
   t: CorporateDictionary;
@@ -248,9 +249,9 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
           <div ref={heroCardLayerRef} className="will-change-transform">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38, ease: EASE_SMOOTH }}
+              transition={{ duration: 0.52, ease: EASE_SMOOTH }}
               className="relative max-w-[560px] bg-[#0e1d2a]/78 backdrop-blur-md p-6 sm:p-10 md:p-12"
             >
               {/* Subtle 1px Top Specular Edge */}
@@ -347,7 +348,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                   <motion.div
                     layoutId="solutions-primary-mode-tab"
                     className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#007B94]"
-                    transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                    transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                   />
                 )}
               </button>
@@ -358,15 +359,22 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
 
       {/* Main Content Area */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {/* VIEW 1: 6 VALUE-CHAIN SOLUTION GROUPS */}
           {sectionMode === 'solutions' && (
             <motion.div
               key="solutions-architecture-view"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.32, ease: EASE_SMOOTH },
+              }}
+              exit={{
+                opacity: 0,
+                y: -4,
+                transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+              }}
               className="space-y-10"
             >
               {/* Interactive 4-Tier Oracle Solutions Explorer */}
@@ -448,7 +456,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                               <motion.span
                                 layoutId="solution-mod-bg"
                                 aria-hidden="true"
-                                transition={{ duration: 0.28, ease: TECH_EASE }}
+                                transition={{ duration: 0.34, ease: TECH_EASE }}
                                 className="absolute inset-0 bg-[#F2F7F9] -z-10"
                               />
                             )}
@@ -456,7 +464,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                               <motion.span
                                 layoutId="solution-mod-rail"
                                 aria-hidden="true"
-                                transition={{ duration: 0.28, ease: TECH_EASE }}
+                                transition={{ duration: 0.34, ease: TECH_EASE }}
                                 className="absolute left-[-1px] top-0 bottom-0 w-[2.5px] bg-[#007B94]"
                               />
                             )}
@@ -497,13 +505,20 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
 
                   {/* Right 8 Columns: Spacious Borderless Module Content */}
                   <div className="lg:col-span-8">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={`${currentSol.id}-${currentModule.code}`}
                         initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          transition: { duration: 0.32, ease: EASE_SMOOTH },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          y: -4,
+                          transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                        }}
                         className="space-y-9"
                       >
                         {/* Module Editorial Header */}
@@ -532,9 +547,18 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                             <h4 className="text-[17px] font-semibold text-[#161513] tracking-tight mb-6">
                               {isVi ? 'Chức năng trọng tâm' : 'Key Capabilities'}
                             </h4>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
+                            <MobileSwipeDeck
+                              breakpoint="sm"
+                              desktopGridClassName="sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-7"
+                              slideWidthClassName="w-[85%]"
+                              mobileCardClassName="bg-[#FAF9F7] border border-[#E5E3DF] p-5 sm:bg-transparent sm:border-0 sm:p-0"
+                              resetKey={`${currentSol.id}-${currentModule.code}`}
+                              ariaLabel={
+                                isVi ? 'Chức năng trọng tâm' : 'Key Capabilities'
+                              }
+                            >
                               {currentModuleDetail.capabilities.map((cap, idx) => (
-                                <div key={idx} className="space-y-1.5">
+                                <div key={idx} className="space-y-1.5 h-full">
                                   <div className="text-[12px] font-semibold tracking-[0.12em] text-[#007B94]">
                                     {String(idx + 1).padStart(2, '0')}
                                   </div>
@@ -546,7 +570,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                                   </p>
                                 </div>
                               ))}
-                            </div>
+                            </MobileSwipeDeck>
                           </div>
                         )}
 
@@ -601,10 +625,17 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           {sectionMode === 'products' && (
             <motion.div
               key="products-view"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.32, ease: EASE_SMOOTH },
+              }}
+              exit={{
+                opacity: 0,
+                y: -4,
+                transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+              }}
             >
               <div className="bg-white border border-[#E5E3DF] p-5 sm:p-10 md:p-12 space-y-7 sm:space-y-10">
                 {/* Clean Editorial Section Header */}
@@ -674,7 +705,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                               <motion.span
                                 layoutId="ssg-prod-bg"
                                 aria-hidden="true"
-                                transition={{ duration: 0.28, ease: TECH_EASE }}
+                                transition={{ duration: 0.34, ease: TECH_EASE }}
                                 className="absolute inset-0 bg-[#F2F7F9] -z-10"
                               />
                             )}
@@ -682,7 +713,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                               <motion.span
                                 layoutId="ssg-prod-rail"
                                 aria-hidden="true"
-                                transition={{ duration: 0.28, ease: TECH_EASE }}
+                                transition={{ duration: 0.34, ease: TECH_EASE }}
                                 className="absolute left-[-1px] top-0 bottom-0 w-[2.5px] bg-[#007B94]"
                               />
                             )}
@@ -723,13 +754,20 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
 
                   {/* Right 8 Columns: Open, Borderless Product Detail */}
                   <div className="lg:col-span-8">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={currentProduct.name}
                         initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          transition: { duration: 0.32, ease: EASE_SMOOTH },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          y: -4,
+                          transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                        }}
                         className="space-y-9"
                       >
                         {/* Product Header */}
@@ -758,9 +796,18 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                             <h4 className="text-[17px] font-semibold text-[#161513] tracking-tight mb-6">
                               {isVi ? 'Tính năng nổi bật' : 'Key Capabilities'}
                             </h4>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
+                            <MobileSwipeDeck
+                              breakpoint="sm"
+                              desktopGridClassName="sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-7"
+                              slideWidthClassName="w-[85%]"
+                              mobileCardClassName="bg-[#FAF9F7] border border-[#E5E3DF] p-5 sm:bg-transparent sm:border-0 sm:p-0"
+                              resetKey={currentProduct.name}
+                              ariaLabel={
+                                isVi ? 'Tính năng nổi bật' : 'Key Capabilities'
+                              }
+                            >
                               {currentProductDetail.capabilities.map((cap, idx) => (
-                                <div key={idx} className="space-y-1.5">
+                                <div key={idx} className="space-y-1.5 h-full">
                                   <div className="text-[12px] font-semibold tracking-[0.12em] text-[#007B94]">
                                     {String(idx + 1).padStart(2, '0')}
                                   </div>
@@ -772,7 +819,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                                   </p>
                                 </div>
                               ))}
-                            </div>
+                            </MobileSwipeDeck>
                           </div>
                         )}
 
@@ -831,10 +878,17 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           {sectionMode === 'industries' && (
             <motion.div
               key="industries-view"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.32, ease: EASE_SMOOTH },
+              }}
+              exit={{
+                opacity: 0,
+                y: -4,
+                transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+              }}
               className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-8"
             >
               {/* Mobile Industry Selector Bar (< lg) — Full-Width Multi-Line */}
@@ -894,13 +948,20 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
 
               {/* Right Pane: Selected Industry Detail */}
               <div className="lg:col-span-8">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={currentSector.id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.32, ease: EASE_SMOOTH },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: -4,
+                      transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                    }}
                     className="space-y-5 sm:space-y-6"
                   >
                     <div className="redwood-panel p-5 sm:p-8">
@@ -971,10 +1032,17 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           {sectionMode === 'clients' && (
             <motion.div
               key="clients-view"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.32, ease: EASE_SMOOTH },
+              }}
+              exit={{
+                opacity: 0,
+                y: -4,
+                transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+              }}
               className="space-y-8"
             >
               {/* Architectural Client Logo Grid (All Representative Enterprise Clients) */}

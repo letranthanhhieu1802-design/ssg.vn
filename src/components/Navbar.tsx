@@ -16,6 +16,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { CorporateDictionary, Language, PageId } from '../data/translations';
 import { SsgLogo } from './SsgBrandElements';
+import { useCms } from '../context/CmsContext';
 
 interface NavbarProps {
   lang: Language;
@@ -54,6 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   t,
 }) => {
+  const { dataset } = useCms();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
@@ -61,6 +63,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileExpandedId, setMobileExpandedId] = useState<PageId | null>(null);
 
   const isVi = lang === 'vi';
+  const featuredCaseLinks = dataset.caseStudies[lang]
+    .filter((cs) => (cs.status ?? 'published') === 'published')
+    .slice(0, 4)
+    .map((cs) => ({
+      label: cs.title,
+      page: 'case-studies' as PageId,
+      subTabId: cs.id,
+    }));
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -340,36 +350,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {
           header: isVi ? 'DỰ ÁN TIÊU BIỂU' : 'FEATURED ENGAGEMENTS',
           Icon: FileText,
-          links: [
-            {
-              label: isVi
-                ? 'Quản trị Tài chính, Ngân sách & Mua sắm Ngân hàng'
-                : 'Commercial Banking ERP, Budgeting & Procurement',
-              page: 'case-studies',
-              subTabId: 'banking-erp-epm',
-            },
-            {
-              label: isVi
-                ? 'Số hóa Sản xuất Đa nhà máy & Giá thành ngành Thép'
-                : 'Multi-Plant Steel Production & Actual Costing',
-              page: 'case-studies',
-              subTabId: 'steel-multiplant-erp',
-            },
-            {
-              label: isVi
-                ? 'Đồng bộ Chuỗi Cung ứng & Điểm bán ngành FMCG'
-                : 'National FMCG Supply Chain & POS Synchronization',
-              page: 'case-studies',
-              subTabId: 'fmcg-national-supply',
-            },
-            {
-              label: isVi
-                ? 'Hợp nhất Tài chính & Thanh toán Tập trung Năng lượng'
-                : 'Energy Multi-Entity Consolidation & Payment Hub',
-              page: 'case-studies',
-              subTabId: 'energy-payment-consolidation',
-            },
-          ],
+          links: featuredCaseLinks,
         },
       ],
       spotlight: {
@@ -477,8 +458,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       layoutId="flexport-navbar-dot"
                       className="absolute bottom-3 left-1/2 -translate-x-1/2 w-[5px] h-[5px] bg-white"
                       transition={{
-                        duration: 0.18,
-                        ease: [0.16, 1, 0.3, 1],
+                        duration: 0.3,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
                     />
                   )}
@@ -510,7 +491,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     initial={{ y: 7, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -7, opacity: 0 }}
-                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="inline-block leading-none"
                   >
                     {lang.toUpperCase()}
@@ -549,10 +530,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         {currentMega && (
           <motion.div
             key={openMenuId}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+            }}
+            exit={{
+              opacity: 0,
+              y: -4,
+              transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+            }}
             className="hidden lg:block w-full bg-white text-[#161513] border-b border-[#E5E3DF] shadow-xl"
           >
             <div className="max-w-7xl mx-auto px-6 sm:px-8 py-9">
@@ -650,7 +638,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden overflow-hidden bg-white text-[#161513] border-b border-[#E5E3DF] max-h-[82vh] overflow-y-auto"
           >
             <div className="px-6 py-5 space-y-2">

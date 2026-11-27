@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CorporateDictionary, PageId } from '../data/translations';
 import { DeliveryWorkflowSection } from './DeliveryWorkflowSection';
 import { MobileMasterSelector } from './MobileMasterSelector';
+import { MobileSwipeDeck } from './MobileSwipeDeck';
 
 interface ServicesPageProps {
   t: CorporateDictionary;
@@ -116,15 +117,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   const allServices = t.servicesPage.tabs;
   const currentService =
     allServices.find((tab) => tab.id === activeTabId) || allServices[0];
-  const currentServiceIdx = Math.max(
-    0,
-    allServices.findIndex((tab) => tab.id === currentService.id)
-  );
-  const stepService = (delta: number) => {
-    const nextIdx =
-      (currentServiceIdx + delta + allServices.length) % allServices.length;
-    setActiveTabId(allServices[nextIdx].id);
-  };
 
   const scrollToService = (serviceId?: string) => {
     if (serviceId) {
@@ -155,7 +147,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <motion.span
             layoutId="services-sidebar-bg"
             aria-hidden="true"
-            transition={{ duration: 0.28, ease: TECH_EASE }}
+            transition={{ duration: 0.34, ease: TECH_EASE }}
             className="absolute inset-0 bg-[#F2F7F9] -z-10"
           />
         )}
@@ -165,7 +157,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <motion.span
             layoutId="services-sidebar-rail"
             aria-hidden="true"
-            transition={{ duration: 0.28, ease: TECH_EASE }}
+            transition={{ duration: 0.34, ease: TECH_EASE }}
             className="absolute left-[-1px] top-0 bottom-0 w-[2.5px] bg-[#007B94]"
           />
         )}
@@ -229,9 +221,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
           <div ref={heroCardLayerRef} className="will-change-transform">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38, ease: EASE_SMOOTH }}
+              transition={{ duration: 0.52, ease: EASE_SMOOTH }}
               className="relative max-w-[560px] bg-[#0e1d2a]/78 backdrop-blur-md p-6 sm:p-10 md:p-12"
             >
               {/* Subtle 1px Top Specular Edge */}
@@ -383,13 +375,20 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
           {/* Right 8 Columns: Open, Spacious Service Detail */}
           <div className="lg:col-span-8">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={currentService.id}
                 initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.32, ease: EASE_SMOOTH },
+                }}
+                exit={{
+                  opacity: 0,
+                  y: -4,
+                  transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                }}
                 className="space-y-10"
               >
                 {/* Service Overview — Borderless Editorial Header */}
@@ -410,9 +409,16 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <h3 className="text-[18px] font-semibold text-[#161513] tracking-tight mb-6">
                     {t.servicesPage.scopeTitle}
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+                  <MobileSwipeDeck
+                    breakpoint="sm"
+                    desktopGridClassName="sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8"
+                    slideWidthClassName="w-[85%]"
+                    mobileCardClassName="bg-[#FAF9F7] border border-[#E5E3DF] p-5 sm:bg-transparent sm:border-0 sm:p-0"
+                    resetKey={currentService.id}
+                    ariaLabel={t.servicesPage.scopeTitle}
+                  >
                     {currentService.scopeOfWork.map((item, idx) => (
-                      <div key={idx} className="space-y-2">
+                      <div key={idx} className="space-y-2 h-full">
                         <div className="text-[12px] font-semibold tracking-[0.12em] text-[#007B94]">
                           {String(idx + 1).padStart(2, '0')}
                         </div>
@@ -424,7 +430,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                         </p>
                       </div>
                     ))}
-                  </div>
+                  </MobileSwipeDeck>
                 </div>
 
                 {/* Key Deliverables — Open 2-Column Checklist */}
@@ -459,35 +465,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   >
                     <span>{t.servicesPage.inquireBtn}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </button>
-                </div>
-                {/* Mobile Bottom Prev / Next Service Switcher (< lg) */}
-                <div className="lg:hidden pt-6 border-t border-[#ECE9E2] grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      stepService(-1);
-                      scrollToService();
-                    }}
-                    className="h-11 px-3 border border-[#DCE4EE] bg-white active:bg-[#F2F7F9] text-[13px] font-medium text-[#0e1d2a] inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4 text-[#007B94] shrink-0" />
-                    <span className="truncate">
-                      {isVi ? 'Dịch vụ trước' : 'Previous'}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      stepService(1);
-                      scrollToService();
-                    }}
-                    className="h-11 px-3 border border-[#DCE4EE] bg-white active:bg-[#F2F7F9] text-[13px] font-medium text-[#0e1d2a] inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span className="truncate">
-                      {isVi ? 'Dịch vụ tiếp theo' : 'Next service'}
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-[#007B94] shrink-0" />
                   </button>
                 </div>
               </motion.div>

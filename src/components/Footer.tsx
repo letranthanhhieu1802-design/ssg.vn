@@ -1,22 +1,45 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Download, Mail } from 'lucide-react';
 import { CorporateDictionary, PageId } from '../data/translations';
 import { SsgLogo, SsgStylizedGWatermark } from './SsgBrandElements';
+import { useCms } from '../context/CmsContext';
 
 interface FooterProps {
   t: CorporateDictionary;
   onNavigate: (page: PageId, subTabId?: string) => void;
+  onOpenPortal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({
+  t,
+  onNavigate,
+  onOpenPortal,
+}) => {
+  const { addSubscriber } = useCms();
   const [workEmail, setWorkEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [openFooterGroup, setOpenFooterGroup] = useState<string | null>(null);
 
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  const DEFAULT_COMPANY_PROFILE_PDF = '/assets/aistudio/SSG_Profile_9694e57a.pdf';
+  const COMPANY_PROFILE_FILENAME = 'SSG-Company-Profile.pdf';
+
   const isVi = t.nav.home === 'Trang chủ';
+  const profilePdfUrl =
+    (t.footer.companyProfilePdfUrl || '').trim() || DEFAULT_COMPANY_PROFILE_PDF;
+
+  const triggerPdfDownload = (url: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = COMPANY_PROFILE_FILENAME;
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const go = (page: PageId, subTabId?: string, scrollToTop = true) => {
     onNavigate(page, subTabId);
@@ -27,7 +50,20 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!workEmail.trim()) return;
+    const cleaned = workEmail.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!cleaned || !emailPattern.test(cleaned)) {
+      setEmailError(
+        isVi
+          ? 'Vui lòng nhập địa chỉ email doanh nghiệp hợp lệ.'
+          : 'Please enter a valid work email address.'
+      );
+      return;
+    }
+    setEmailError('');
+    setWorkEmail(cleaned);
+    void addSubscriber(cleaned, isVi ? 'vi' : 'en');
+    triggerPdfDownload(profilePdfUrl);
     setSubmitted(true);
   };
 
@@ -137,10 +173,10 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
 
           const radialEnvelope = Math.max(0, 1 - Math.pow(distSq, 0.85));
 
-          // Layered organic wave motion across the matrix
-          const wave1 = Math.sin(c * 0.09 - tSec * 1.35 + r * 0.05);
-          const wave2 = Math.cos(r * 0.11 - tSec * 0.95 - c * 0.04);
-          const wave3 = Math.sin((c + r) * 0.06 + tSec * 1.8);
+          // Layered calm organic wave motion across the matrix
+          const wave1 = Math.sin(c * 0.09 - tSec * 0.72 + r * 0.05);
+          const wave2 = Math.cos(r * 0.11 - tSec * 0.52 - c * 0.04);
+          const wave3 = Math.sin((c + r) * 0.06 + tSec * 0.9);
           const waveCombo = (wave1 + wave2 + wave3) / 3; // -1 to 1
 
           const seed = cellHash(c, r);
@@ -152,12 +188,12 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
             const dy = py - mouse.y;
             const dMouse = Math.sqrt(dx * dx + dy * dy);
             if (dMouse < 190) {
-              const ripple = Math.sin(dMouse * 0.08 - tSec * 6) * 0.5 + 0.5;
-              cursorBoost = (1 - dMouse / 190) * (0.45 + ripple * 0.35);
+              const ripple = Math.sin(dMouse * 0.07 - tSec * 3.4) * 0.5 + 0.5;
+              cursorBoost = (1 - dMouse / 190) * (0.42 + ripple * 0.32);
             }
           }
 
-          // Base grid visibility + animated digital dithering highlights
+          // Base grid visibility + calm digital breathing highlights
           const baseAlpha = radialEnvelope * 0.16;
           const dynamicSignal =
             radialEnvelope * (0.5 + 0.5 * waveCombo) + cursorBoost;
@@ -165,17 +201,17 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
           let alpha = baseAlpha;
           let isHighlight = false;
 
-          // Dithering threshold: cells flicker alive as the wave passes over their seed
+          // Smooth breathing threshold: cells gently brighten as the wave passes over their seed
           if (dynamicSignal > seed * 0.82 + 0.12) {
             const pulse =
-              Math.sin(tSec * (2.2 + seed * 3.5) + seed * 12) * 0.5 + 0.5;
+              Math.sin(tSec * (1.05 + seed * 1.55) + seed * 12) * 0.5 + 0.5;
             alpha = Math.min(
-              0.78,
+              0.74,
               baseAlpha +
-                radialEnvelope * (0.22 + pulse * 0.32) +
-                cursorBoost * 0.65
+                radialEnvelope * (0.2 + pulse * 0.28) +
+                cursorBoost * 0.6
             );
-            isHighlight = pulse > 0.62 || cursorBoost > 0.22;
+            isHighlight = pulse > 0.66 || cursorBoost > 0.24;
           }
 
           if (alpha <= 0.025) continue;
@@ -236,39 +272,55 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
               <div className="lg:col-span-6">
                 <h2 className="text-[24px] sm:text-[36px] lg:text-[40px] font-medium text-white leading-[1.2] sm:leading-[1.18] tracking-[-0.02em] max-w-lg">
                   {isVi
-                    ? 'Đăng ký nhận bản tin Giải pháp Quản trị ERP, Chuyển đổi số và xu hướng công nghệ mới nhất từ SSG.'
-                    : 'Join our executive briefing to stay up to date on ERP architectures, digital transformation, and enterprise technology.'}
+                    ? 'Nhận Hồ sơ Năng lực & kinh nghiệm triển khai hệ thống quản trị doanh nghiệp của SSG.'
+                    : 'Access SSG’s Company Profile and enterprise transformation track record for your next project.'}
                 </h2>
               </div>
 
-              {/* Right Column: Minimalist Single-Step Corporate Email Form */}
+              {/* Right Column: Minimalist Single-Step Company Profile Request Form */}
               <div className="lg:col-span-6">
                 {submitted ? (
-                  <div className="border border-white/40 bg-[#0A1E46]/75 backdrop-blur-sm p-6 sm:p-8 text-white">
-                    <div className="flex items-center gap-3 text-[#70CDDD] flexport-nav-item mb-2">
+                  <div className="border border-white/35 bg-[#0B1724]/90 backdrop-blur-md p-6 sm:p-7 text-white">
+                    <div className="flex items-center gap-2.5 text-[#70CDDD] flexport-nav-item mb-2">
                       <Check className="w-4 h-4" />
                       <span>
-                        {isVi ? 'ĐĂNG KÝ THÀNH CÔNG' : 'SUBSCRIPTION CONFIRMED'}
+                        {isVi
+                          ? 'ĐANG TỰ ĐỘNG TẢI HỒ SƠ NĂNG LỰC'
+                          : 'DOWNLOADING COMPANY PROFILE'}
                       </span>
                     </div>
-                    <p className="text-[15px] text-white/90 leading-[1.6]">
+                    <p className="text-[14.5px] text-white/90 leading-[1.6]">
                       {isVi
-                        ? `Cảm ơn Quý doanh nghiệp. Bản tin chuyên đề và tài liệu giải pháp SSG sẽ được gửi tới ${workEmail}.`
-                        : `Thank you. SSG enterprise briefings and solution whitepapers will be sent to ${workEmail}.`}
+                        ? `Cảm ơn Quý doanh nghiệp (${workEmail}). File PDF Hồ sơ Năng lực SSG đang tự động tải về thiết bị của bạn.`
+                        : `Thank you (${workEmail}). SSG’s Company Profile PDF download has started automatically.`}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setWorkEmail('');
-                      }}
-                      className="mt-4 flexport-nav-item text-[#70CDDD] hover:text-white underline cursor-pointer"
-                    >
-                      {isVi ? 'ĐĂNG KÝ EMAIL KHÁC' : 'REGISTER ANOTHER EMAIL'}
-                    </button>
+                    <div className="mt-4 flex flex-wrap items-center gap-4">
+                      <a
+                        href={profilePdfUrl}
+                        download={COMPANY_PROFILE_FILENAME}
+                        className="h-11 px-5 inline-flex items-center justify-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white bg-[#C74634] hover:bg-[#A93828] transition-colors rounded-none"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>
+                          {isVi
+                            ? 'TẢI LẠI FILE PDF'
+                            : 'DOWNLOAD PDF AGAIN'}
+                        </span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setWorkEmail('');
+                        }}
+                        className="flexport-nav-item text-[#70CDDD] hover:text-white underline cursor-pointer"
+                      >
+                        {isVi ? 'DÙNG EMAIL KHÁC' : 'USE ANOTHER EMAIL'}
+                      </button>
+                    </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubscribe} className="space-y-3">
+                  <form onSubmit={handleSubscribe} noValidate className="space-y-2.5">
                     <label
                       htmlFor="ssg-footer-work-email"
                       className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90"
@@ -276,29 +328,57 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
                       {isVi ? 'EMAIL DOANH NGHIỆP' : 'WORK EMAIL'}
                     </label>
 
-                    <div className="flex flex-col sm:flex-row items-stretch gap-3">
-                      <input
-                        id="ssg-footer-work-email"
-                        type="email"
-                        required
-                        value={workEmail}
-                        onChange={(e) => setWorkEmail(e.target.value)}
-                        placeholder={
-                          isVi
-                            ? 'Nhập email doanh nghiệp của bạn'
-                            : 'Enter your work email'
-                        }
-                        className="flex-1 h-[46px] px-4 bg-[#14233a]/70 backdrop-blur-sm border border-white/55 text-[14px] text-white placeholder-white/60 focus:outline-none focus:border-[#00FFFF] focus:bg-[#14233a]/90 transition-colors duration-200 rounded-none"
-                      />
+                    <div className="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3">
+                      <div className="relative w-full sm:flex-1">
+                        <Mail
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#70CDDD]/85"
+                        />
+                        <input
+                          id="ssg-footer-work-email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          required
+                          aria-invalid={Boolean(emailError)}
+                          value={workEmail}
+                          onChange={(e) => {
+                            setWorkEmail(e.target.value);
+                            if (emailError) setEmailError('');
+                          }}
+                          placeholder="name@company.com"
+                          className={`w-full h-12 pl-10 pr-4 bg-[#0B1724]/92 backdrop-blur-md border text-[16px] sm:text-[14.5px] text-white placeholder:text-white/50 focus:outline-none focus:bg-[#0B1724] focus:ring-1 transition-all duration-200 rounded-none ${
+                            emailError
+                              ? 'border-[#F87171] focus:border-[#F87171] focus:ring-[#F87171]/30'
+                              : 'border-white/35 hover:border-white/60 focus:border-[#00FFFF] focus:ring-[#00FFFF]/35'
+                          }`}
+                        />
+                      </div>
 
                       <button
                         type="submit"
-                        className="group h-[46px] px-6 inline-flex items-center justify-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white bg-[#C74634] hover:bg-[#A93828] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer rounded-none"
+                        className="group w-full sm:w-auto h-12 px-6 inline-flex items-center justify-center gap-2 text-[12px] font-semibold uppercase tracking-[0.09em] text-white bg-[#C74634] hover:bg-[#A93828] active:bg-[#932F20] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer rounded-none"
                       >
-                        <span>{isVi ? 'ĐĂNG KÝ NHẬN TIN' : 'SUBSCRIBE'}</span>
+                        <span>
+                          {isVi
+                            ? 'NHẬN HỒ SƠ NĂNG LỰC'
+                            : 'GET COMPANY PROFILE'}
+                        </span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                       </button>
                     </div>
+
+                    {emailError ? (
+                      <p className="text-[12.5px] text-[#FCA5A5] leading-[1.4]">
+                        {emailError}
+                      </p>
+                    ) : (
+                      <p className="text-[12.5px] text-white/70 leading-[1.5]">
+                        {isVi
+                          ? 'Tài liệu PDF tổng quan năng lực tư vấn, đội ngũ chuyên gia và các dự án ERP tiêu biểu của SSG.'
+                          : 'Executive PDF deck covering SSG’s consulting capabilities, engineering team, and reference projects.'}
+                      </p>
+                    )}
                   </form>
                 )}
               </div>
@@ -503,18 +583,29 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate }) => {
 
             <div className="pt-3 sm:pt-0 space-y-1.5 text-[12.5px] text-[#94A7BC] leading-[1.45]">
               <div>
-                <span className="text-white font-medium">TP. HCM:</span> 173A Nguyễn Văn Trỗi, Phú Nhuận
+                <span className="text-white font-medium">TP. HCM:</span>{' '}
+                {t.contactPage.hcmOffice.address}
               </div>
               <div>
-                <span className="text-white font-medium">Hà Nội:</span> Số 1 Đinh Lễ, Hoàn Kiếm
+                <span className="text-white font-medium">Hà Nội:</span>{' '}
+                {t.contactPage.hnOffice.address}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Legal & Copyright Bar */}
-        <div className="border-t border-white/15 pt-5 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[#7E93AA]">
+        {/* Bottom Legal, Copyright & Internal CMS Portal Entry */}
+        <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#7E93AA]">
           <span>{t.footer.copyright}</span>
+          {onOpenPortal && (
+            <button
+              type="button"
+              onClick={onOpenPortal}
+              className="text-[#94A7BC] hover:text-[#70CDDD] transition-colors cursor-pointer"
+            >
+              {isVi ? 'Quản trị nội dung' : 'Content Portal'}
+            </button>
+          )}
         </div>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
 export interface MobileSelectorItem {
@@ -14,8 +14,8 @@ interface MobileMasterSelectorProps {
   items: MobileSelectorItem[];
   activeId: string;
   onSelect: (id: string) => void;
-  prevAriaLabel: string;
-  nextAriaLabel: string;
+  prevAriaLabel?: string;
+  nextAriaLabel?: string;
   className?: string;
 }
 
@@ -26,8 +26,6 @@ export const MobileMasterSelector: React.FC<MobileMasterSelectorProps> = ({
   items,
   activeId,
   onSelect,
-  prevAriaLabel,
-  nextAriaLabel,
   className = '',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,41 +38,13 @@ export const MobileMasterSelector: React.FC<MobileMasterSelectorProps> = ({
   );
   const currentItem = items[activeIdx] || items[0];
 
-  const stepItem = (delta: number) => {
-    const nextIdx = (activeIdx + delta + items.length) % items.length;
-    onSelect(items[nextIdx].id);
-  };
-
   return (
     <div className={`lg:hidden ${className}`}>
-      {/* Header Row: Eyebrow Label + Index Counter + Compact Prev/Next Buttons */}
-      <div className="flex items-center justify-between gap-2 mb-2">
+      {/* Clean Eyebrow Label Only (No redundant counters or prev/next arrows) */}
+      <div className="mb-2">
         <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#007B94] leading-tight">
           {eyebrow}
         </span>
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[11.5px] font-mono tabular-nums text-[#78716C] mr-1">
-            {String(activeIdx + 1).padStart(2, '0')} /{' '}
-            {String(items.length).padStart(2, '0')}
-          </span>
-          <button
-            type="button"
-            onClick={() => stepItem(-1)}
-            aria-label={prevAriaLabel}
-            className="w-9 h-9 border border-[#DCE4EE] bg-white active:bg-[#F2F7F9] text-[#0e1d2a] flex items-center justify-center cursor-pointer transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => stepItem(1)}
-            aria-label={nextAriaLabel}
-            className="w-9 h-9 border border-[#DCE4EE] bg-white active:bg-[#F2F7F9] text-[#0e1d2a] flex items-center justify-center cursor-pointer transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
       </div>
 
       {/* Full-Width Multi-Line Trigger Button (Zero Text Truncation) */}
@@ -88,18 +58,9 @@ export const MobileMasterSelector: React.FC<MobileMasterSelectorProps> = ({
             : 'bg-[#F7F9FB] border-[#DCE4EE] text-[#0e1d2a] active:bg-[#EDF4F7]'
         }`}
       >
-        <div className="flex items-baseline gap-2.5 min-w-0">
-          <span
-            className={`text-[12px] font-mono tabular-nums font-semibold shrink-0 ${
-              isOpen ? 'text-[#70CDDD]' : 'text-[#007B94]'
-            }`}
-          >
-            {String(activeIdx + 1).padStart(2, '0')}
-          </span>
-          <span className="text-[14.5px] font-semibold leading-snug whitespace-normal break-words">
-            {currentItem.label}
-          </span>
-        </div>
+        <span className="text-[14.5px] font-semibold leading-snug whitespace-normal break-words min-w-0">
+          {currentItem.label}
+        </span>
 
         <ChevronDown
           className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
@@ -115,7 +76,7 @@ export const MobileMasterSelector: React.FC<MobileMasterSelectorProps> = ({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+            transition={{ duration: 0.32, ease: EASE_SMOOTH }}
             className="overflow-hidden border-x border-b border-[#DCE4EE] bg-white"
           >
             <div className="divide-y divide-[#ECE9E2] max-h-[360px] overflow-y-auto">
@@ -144,30 +105,19 @@ export const MobileMasterSelector: React.FC<MobileMasterSelectorProps> = ({
                           : 'bg-white border-l-transparent text-[#3F3C38] active:bg-[#F7F9FB]'
                       }`}
                     >
-                      <div className="flex items-baseline gap-2.5 min-w-0">
-                        <span
-                          className={`text-[11px] font-mono tabular-nums shrink-0 ${
-                            isSelected
-                              ? 'text-[#007B94] font-semibold'
-                              : 'text-[#A8A29E]'
+                      <div className="min-w-0">
+                        <div
+                          className={`text-[14px] leading-snug whitespace-normal break-words ${
+                            isSelected ? 'font-semibold text-[#0e1d2a]' : 'font-medium'
                           }`}
                         >
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <div className="min-w-0">
-                          <div
-                            className={`text-[14px] leading-snug whitespace-normal break-words ${
-                              isSelected ? 'font-semibold text-[#0e1d2a]' : 'font-medium'
-                            }`}
-                          >
-                            {item.label}
-                          </div>
-                          {item.sublabel && (
-                            <div className="text-[12px] text-[#78716C] mt-0.5 leading-snug">
-                              {item.sublabel}
-                            </div>
-                          )}
+                          {item.label}
                         </div>
+                        {item.sublabel && (
+                          <div className="text-[12px] text-[#78716C] mt-0.5 leading-snug">
+                            {item.sublabel}
+                          </div>
+                        )}
                       </div>
 
                       {isSelected && (

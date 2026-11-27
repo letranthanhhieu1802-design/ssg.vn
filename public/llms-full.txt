@@ -1,0 +1,115 @@
+# SSG Management Solution JSC — Complete Corporate & Technical Knowledge Base (llms-full.txt)
+
+Last Updated: 2026-11-26
+Canonical Website: https://ssg.vn
+Official Company Profile PDF: https://ssg.vn/assets/aistudio/SSG_Profile_9694e57a.pdf
+
+---
+
+## 1. Corporate Identity & Credentials
+- **Vietnamese Name:** Công ty Cổ phần Giải pháp Quản lý SSG
+- **English Name:** SSG Management Solution Joint Stock Company (SSG JSC)
+- **Positioning:** True Leader in IT & Management Consulting — DIGITAL TRANSFORMATION | ERP | FSS | CX | SYS & DATA MANAGEMENT | TECHNOLOGY
+- **Tax Code (MST):** 0305400820
+- **Year Founded:** 2007 (19+ years of continuous enterprise delivery)
+- **Workforce:** 50+ Business & Solution Consultants + 30+ Technical Engineers
+- **Headquarters (TP. Hồ Chí Minh):** Tầng 2, Tòa nhà Lutaco, 173A Nguyễn Văn Trỗi, Phường 11, Quận Phú Nhuận, TP. Hồ Chí Minh, Việt Nam
+- **Hanoi Branch (Hà Nội):** Phòng 401, Tầng 4, Tòa nhà Savina, Số 1 Đinh Lễ, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội, Việt Nam
+- **Phone / Hotline:** (84-28) 3547 2425
+- **Official Email:** contact@ssg.vn
+- **Working Hours:** Monday – Friday, 08:30 – 17:30 (GMT+7)
+
+### Development Milestones (2007 — Present)
+- **2007:** Founded with headquarters in Ho Chi Minh City, Vietnam.
+- **2008:** Recognized as a premier Oracle Partner in Vietnam following high-impact enterprise ERP deployments.
+- **2011:** Expanded operations to Hanoi, delivering ERP and enterprise consulting for northern Vietnamese enterprises.
+- **2013:** Became a long-term strategic IT & ERP consulting partner for major manufacturing groups with complex production and costing requirements.
+- **2022:** Accelerated business process digitization and Oracle operational optimization initiatives post-pandemic.
+- **Present:** Researched, developed, and packaged Enterprise AI solutions alongside 7 proprietary peripheral products extending Core ERP ecosystems.
+
+---
+
+## 2. Four Core Enterprise Services (https://ssg.vn/dich-vu)
+1. **Giải pháp Quản trị Doanh nghiệp (Enterprise Management Solutions):** End-to-end consulting, implementation, localization (VAS/IFRS/Vietnam Tax), and technology transfer for world-leading ERP, EPM, SCM, MES, and CX systems.
+2. **Phát triển Ứng dụng Theo Yêu cầu (Custom Application Development):** Bespoke enterprise web/mobile applications and extensions tailored to unique operating models, built on modern maintainable architectures.
+3. **Dịch vụ Thuê ngoài (IT & Functional Outsourcing):** Dedicated SSG functional consultants and technical specialists embedded directly within client enterprises to operate, tune, and evolve mission-critical systems.
+4. **Tích hợp Hệ thống (System Integration):** Unified enterprise architecture connecting server hardware, cloud infrastructure, Core ERP, Core Banking, MES, WMS, E-Invoice, and operational apps via Enterprise Service Bus (ESB) and Master Data Hub.
+
+---
+
+## 3. Enterprise Solution Architecture (https://ssg.vn/giai-phap)
+SSG structures enterprise digital transformation into 6 integrated layers:
+1. **Enterprise Insight and Command Center (Decision):** Enterprise KPI, Scenario / What-if Analysis, Risk & Compliance Monitoring, Visionary Dashboard Command Center, Intranet & AI Chatbot.
+2. **Workflow Intelligence & Automation (Orchestration):** Business Process Automation, Embedded AI Agents, Enterprise Service Bus & Data Hub, Data Governance & Master Data Management, Identity Access Management, Process Orchestration.
+3. **Operation Excellence (Value Chain):** Planning & Scheduling Optimization, Manufacturing Execution & Quality Control, Inventory & Warehouse Optimization, Logistics & Delivery Performance, Asset & Maintenance Reliability, Procurement Suite, Supplier Collaboration, eDocument & Process Management.
+4. **Financial Control & Performance (Value Chain):** Accounting Management, Vendor Invoice & iExpense Management, Planning and Budgeting, Financial Consolidation, Profitability & Cost Management, Cash Flow Management, Loan & Treasury Management, IFRS / GAAP / ESG Transformation.
+5. **Growth & Market Response (Value Chain):** Demand Forecast & Market Insight, Omni-channel Ordering, Trade Promotion & Pricing Management, Retailer Applications, Customer Data Platform & Scoring, Customer Service Portal, ATP / CTP, Product Lifecycle.
+6. **IT Operation (Stability & Scale):** System Maintenance, Technology Outsourcing, Offshore Development, DX Assessment & Consulting Services, Fine-tuning Systems.
+
+---
+
+## 4. Seven Proprietary SSG Products (Surrounding Core ERP)
+1. **SSG Digital Office & Expense Control:** Paperless approval matrix, advances, travel/expense claims, automated e-invoice XML/PDF parsing, and 3-way matching integrated with ERP.
+2. **SSG Central Master Data Hub (MDM):** Single source of truth governing customers, vendors, SKUs, charts of accounts, and pricing across multi-entity groups.
+3. **SSG Payment Hub:** Multi-bank Host-to-Host payment orchestration and automated bank statement reconciliation.
+4. **SSG Point-of-Sales (POS):** Real-time retail & distribution point-of-sale tightly synchronized with ERP inventory, promotions, and accounting.
+5. **SSG Cash Flow Management:** Group-wide liquidity visibility, cash forecasting, and intercompany treasury optimization.
+6. **SSG Procurement Suite:** End-to-end requisition, vendor portal, e-bidding, quote comparison, and real-time budget control.
+7. **SSG Loan Management:** Centralized tracking of credit facilities, loan drawdowns, repayment schedules, and interest cost optimization.
+
+---
+
+## 5. Technology Ecosystem & 12 Partner Platforms (https://ssg.vn/cong-nghe)
+- **Enterprise Platforms (12):** Oracle E-Business Suite, Oracle Fusion Applications, Oracle Hyperion EPM, Oracle NetSuite, Microsoft (Dynamics / Power Platform / Azure), Siemens (MES / PLM), Kinaxis (Supply Chain Planning), ManageEngine (ITSM / IT Ops / Cybersecurity), SAS (Advanced Analytics), iDempiere (Open-Source ERP), Hwacom, dbiz.
+- **Application Development & Low-Code Stack:** Oracle APEX, Microsoft Power Platform, Mendix, .NET Core, Node.js, React.
+- **Data, AI & Workflow Automation:** n8n, Embedded AI Agents, Enterprise Service Bus (ESB), RPA, AI Robotics, Predictive Analytics.
+
+---
+
+## 6. Industry Verticals & Representative Enterprise Clients
+SSG has packaged 10+ industry-specific ERP/DX accelerators covering:
+- **Banking & Financial Services:** ACB, MB Bank, VIB, HDBank, SHB, SHB Finance, ABBANK, LPBank, PVcomBank, NCB, SeABank, SCB, Viet Capital Bank, OCB, FE Credit, Prudential, Bảo Minh.
+- **Manufacturing & Building Materials:** Hoa Sen Group, Tôn Đông Á, Minh Phú Steel Pipe, Nghi Sơn Cement, Thiên Nam, SaigonPaper, MXP, Lucky Group.
+- **FMCG, Retail & Distribution:** Vinamilk, Masan Group, Unilever, Suntory PepsiCo, Nutifood, AEON, ADC.
+- **Energy, Oil & Gas & Infrastructure:** PVOIL, PVFCCo, Trung Nam Group, Thuận Hải.
+- **Logistics, Transportation & Services:** Gemadept, Giao Hàng Nhanh (GHN), Vietravel, Mai Linh Group, RMIT University, VNG Games.
+
+---
+
+## 7. Published Enterprise Case Studies (https://ssg.vn/du-an)
+
+### 7.1 Banking & Finance — Financial Governance, Budgeting & Centralized Procurement
+- **URL:** https://ssg.vn/du-an/banking-erp-epm
+- **Stack:** Oracle ERP · Hyperion EPM · SSG Procurement Suite · SSG Digital Office
+- **Scale:** Headquarters & 300+ nationwide branches
+- **Verified Outcomes:** -55% annual budgeting & approval cycle; 100% real-time budget overrun control; 300+ synchronized branches & business units.
+
+### 7.2 Manufacturing & Steel — Multi-Plant Production, Coil Inventory & Actual Costing
+- **URL:** https://ssg.vn/du-an/steel-multiplant-erp
+- **Stack:** Oracle E-Business Suite / Fusion · MES · WMS · Dual UOM Coil Traceability
+- **Scale:** Multi-plant manufacturing & nationwide distribution
+- **Verified Outcomes:** T+2 group financial closing & actual costing; -28% inventory variance & material waste; 99.4% coil-level lot traceability accuracy.
+
+### 7.3 FMCG & Retail — End-to-End Supply Chain, Trade Promotion & POS Sync
+- **URL:** https://ssg.vn/du-an/fmcg-national-supply
+- **Stack:** Oracle ERP · SCM · CX · SSG Point-of-Sales (POS)
+- **Scale:** Hundreds of distributors & thousands of retail points
+- **Verified Outcomes:** 98.8% On-Time In-Full (OTIF) delivery rate; -40% trade promotion settlement time; real-time nationwide stock & sales visibility.
+
+### 7.4 Energy & Infrastructure — Multi-Entity Financial Consolidation, Payment Hub & EAM
+- **URL:** https://ssg.vn/du-an/energy-payment-consolidation
+- **Stack:** Oracle ERP · Oracle EAM · SSG Payment Hub · SSG Cash Flow & Loan Management
+- **Scale:** 40+ member subsidiaries & fuel/energy depot network
+- **Verified Outcomes:** 40+ entities consolidated automatically; 85% automated host-to-host bank payment & reconciliation; -60% quarterly/annual consolidation cycle.
+
+### 7.5 Logistics & Port Operations — High-Throughput ESB, Central MDM & Command Center
+- **URL:** https://ssg.vn/du-an/logistics-esb-command
+- **Stack:** Oracle ERP · Enterprise Service Bus (ESB) · SSG Central MDM · BI/AI Command Center
+- **Scale:** Multi-port terminals, sorting hubs & millions of monthly transactions
+- **Verified Outcomes:** 1M+ transaction records synced reliably per day; 99.95% ESB availability; -70% manual revenue & AR reconciliation effort.
+
+### 7.6 Insurance & Education — Digital Office Expense Control & Dual VAS–IFRS Accounting
+- **URL:** https://ssg.vn/du-an/services-digital-office-ifrs
+- **Stack:** Oracle ERP Multi-Ledger (VAS & IFRS) · SSG Digital Office & Expense Control
+- **Scale:** Corporate headquarters, campuses & branch offices
+- **Verified Outcomes:** 3x faster internal approval turnaround; parallel automated VAS & IFRS ledger accounting; zero paper vouchers in expense approval flows.
