@@ -609,6 +609,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <img
                         src={currentMega.spotlight.image}
                         alt={currentMega.spotlight.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-103"
                       />
                       <div className="absolute bottom-0 right-0 w-10 h-10 bg-[#0e1d2a] group-hover:bg-[#00FFFF] text-white group-hover:text-[#0e1d2a] flex items-center justify-center transition-colors">

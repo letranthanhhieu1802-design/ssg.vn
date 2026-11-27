@@ -1,5 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, CheckCircle2, ChevronDown, Mail, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  Mail,
+  Phone,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CorporateDictionary, PageId } from '../data/translations';
 import { SsgLogo } from './SsgBrandElements';
@@ -569,6 +576,61 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </p>
               </div>
 
+              {/* Key Advisory Contacts (Visible on Mobile & Desktop) */}
+              <div className="border-t border-b border-[#E5E3DF] py-5 sm:py-6 space-y-4">
+                <div className="text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[#007B94]">
+                  {isVi ? 'Đầu mối liên hệ chính' : 'Key Contacts'}
+                </div>
+                <div className="space-y-4">
+                  {[
+                    {
+                      name: 'Mr. Trần Ngọc Anh',
+                      role: 'Chief Growth Officer',
+                      phoneDisplay: '+84 966 201 188',
+                      phoneHref: 'tel:+84966201188',
+                      email: 'anhtn@ssg.vn',
+                    },
+                    {
+                      name: 'Mr. Lê Trần Thanh Hiếu',
+                      role: 'Growth Advisor',
+                      phoneDisplay: '+84 795 495 200',
+                      phoneHref: 'tel:+84795495200',
+                      email: 'hieultt@ssg.vn',
+                    },
+                  ].map((person) => (
+                    <div
+                      key={person.email}
+                      className="pl-3.5 border-l-2 border-[#007B94] space-y-1.5"
+                    >
+                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                        <span className="text-[15.5px] font-semibold text-[#161513] tracking-tight">
+                          {person.name}
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#007B94]">
+                          {person.role}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[13.5px]">
+                        <a
+                          href={person.phoneHref}
+                          className="inline-flex items-center gap-1.5 font-medium text-[#161513] hover:text-[#007B94] transition-colors tabular-nums"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-[#007B94] shrink-0" />
+                          <span>{person.phoneDisplay}</span>
+                        </a>
+                        <a
+                          href={`mailto:${person.email}`}
+                          className="inline-flex items-center gap-1.5 font-medium text-[#161513] hover:text-[#007B94] transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#007B94] shrink-0" />
+                          <span>{person.email}</span>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Mobile (< lg): Compact 2-Tab Office Card with 1-Tap Call / Email */}
               <div className="lg:hidden border border-[#E5E3DF] bg-[#FAF9F7]">
                 <div className="grid grid-cols-2 border-b border-[#E5E3DF] bg-white">
@@ -730,12 +792,68 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </div>
 
                 {/* Working Hours */}
-                <div className="pt-6">
+                <div className="py-6 border-b border-[#E5E3DF]">
                   <div className="text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[#7B766E] mb-1.5">
                     {t.contactPage.workingHoursLabel}
                   </div>
                   <div className="text-[14px] text-[#3F3C38] tabular-nums">
                     {t.contactPage.workingHoursValue}
+                  </div>
+                </div>
+
+                {/* Official Social Channels */}
+                <div className="pt-6">
+                  <div className="text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[#7B766E] mb-3.5">
+                    {isVi ? 'Kênh thông tin chính thức' : 'Official Channels'}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-6">
+                    <a
+                      href="https://www.linkedin.com/company/sunshine-gimasys-jsc/posts/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative inline-flex items-center gap-2.5 py-1 text-[13.5px] font-medium text-[#161513] hover:text-[#007B94] transition-colors duration-300"
+                    >
+                      <span className="w-7 h-7 rounded-full bg-[#EEF7FA] group-hover:bg-[#007B94] text-[#007B94] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                        <svg
+                          className="w-3.5 h-3.5 fill-current shrink-0"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                        </svg>
+                      </span>
+                      <span>LinkedIn</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8C877F] group-hover:text-[#007B94] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#007B94] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                      />
+                    </a>
+
+                    <span className="h-3.5 w-[1px] bg-[#E5E3DF]" aria-hidden="true" />
+
+                    <a
+                      href="https://www.facebook.com/ssgerp/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative inline-flex items-center gap-2.5 py-1 text-[13.5px] font-medium text-[#161513] hover:text-[#007B94] transition-colors duration-300"
+                    >
+                      <span className="w-7 h-7 rounded-full bg-[#EEF7FA] group-hover:bg-[#007B94] text-[#007B94] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                        <svg
+                          className="w-3.5 h-3.5 fill-current shrink-0"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                        </svg>
+                      </span>
+                      <span>Facebook</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8C877F] group-hover:text-[#007B94] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#007B94] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                      />
+                    </a>
                   </div>
                 </div>
               </div>

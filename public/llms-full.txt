@@ -17,6 +17,12 @@ Official Company Profile PDF: https://ssg.vn/assets/aistudio/SSG_Profile_9694e57
 - **Hanoi Branch (Hà Nội):** Phòng 401, Tầng 4, Tòa nhà Savina, Số 1 Đinh Lễ, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội, Việt Nam
 - **Phone / Hotline:** (84-28) 3547 2425
 - **Official Email:** contact@ssg.vn
+- **Key Advisory Contacts:**
+  - Mr. Trần Ngọc Anh — Chief Growth Officer | +84 966 201 188 | anhtn@ssg.vn
+  - Mr. Lê Trần Thanh Hiếu — Growth Advisor | +84 795 495 200 | hieultt@ssg.vn
+- **Website (VI / EN):** https://ssg.vn · https://ssg.vn/en
+- **LinkedIn:** https://www.linkedin.com/company/sunshine-gimasys-jsc/posts/
+- **Facebook:** https://www.facebook.com/ssgerp/
 - **Working Hours:** Monday – Friday, 08:30 – 17:30 (GMT+7)
 
 ### Development Milestones (2007 — Present)
@@ -29,7 +35,7 @@ Official Company Profile PDF: https://ssg.vn/assets/aistudio/SSG_Profile_9694e57
 
 ---
 
-## 2. Four Core Enterprise Services (https://ssg.vn/dich-vu)
+## 2. Four Core Enterprise Services (https://ssg.vn/dich-vu · https://ssg.vn/en/services)
 1. **Giải pháp Quản trị Doanh nghiệp (Enterprise Management Solutions):** End-to-end consulting, implementation, localization (VAS/IFRS/Vietnam Tax), and technology transfer for world-leading ERP, EPM, SCM, MES, and CX systems.
 2. **Phát triển Ứng dụng Theo Yêu cầu (Custom Application Development):** Bespoke enterprise web/mobile applications and extensions tailored to unique operating models, built on modern maintainable architectures.
 3. **Dịch vụ Thuê ngoài (IT & Functional Outsourcing):** Dedicated SSG functional consultants and technical specialists embedded directly within client enterprises to operate, tune, and evolve mission-critical systems.
@@ -37,7 +43,7 @@ Official Company Profile PDF: https://ssg.vn/assets/aistudio/SSG_Profile_9694e57
 
 ---
 
-## 3. Enterprise Solution Architecture (https://ssg.vn/giai-phap)
+## 3. Enterprise Solution Architecture (https://ssg.vn/giai-phap · https://ssg.vn/en/solutions)
 SSG structures enterprise digital transformation into 6 integrated layers:
 1. **Enterprise Insight and Command Center (Decision):** Enterprise KPI, Scenario / What-if Analysis, Risk & Compliance Monitoring, Visionary Dashboard Command Center, Intranet & AI Chatbot.
 2. **Workflow Intelligence & Automation (Orchestration):** Business Process Automation, Embedded AI Agents, Enterprise Service Bus & Data Hub, Data Governance & Master Data Management, Identity Access Management, Process Orchestration.
@@ -59,7 +65,7 @@ SSG structures enterprise digital transformation into 6 integrated layers:
 
 ---
 
-## 5. Technology Ecosystem & 12 Partner Platforms (https://ssg.vn/cong-nghe)
+## 5. Technology Ecosystem & 12 Partner Platforms (https://ssg.vn/cong-nghe · https://ssg.vn/en/technology)
 - **Enterprise Platforms (12):** Oracle E-Business Suite, Oracle Fusion Applications, Oracle Hyperion EPM, Oracle NetSuite, Microsoft (Dynamics / Power Platform / Azure), Siemens (MES / PLM), Kinaxis (Supply Chain Planning), ManageEngine (ITSM / IT Ops / Cybersecurity), SAS (Advanced Analytics), iDempiere (Open-Source ERP), Hwacom, dbiz.
 - **Application Development & Low-Code Stack:** Oracle APEX, Microsoft Power Platform, Mendix, .NET Core, Node.js, React.
 - **Data, AI & Workflow Automation:** n8n, Embedded AI Agents, Enterprise Service Bus (ESB), RPA, AI Robotics, Predictive Analytics.
@@ -76,7 +82,7 @@ SSG has packaged 10+ industry-specific ERP/DX accelerators covering:
 
 ---
 
-## 7. Published Enterprise Case Studies (https://ssg.vn/du-an)
+## 7. Published Enterprise Case Studies (https://ssg.vn/du-an · https://ssg.vn/en/case-studies)
 
 ### 7.1 Banking & Finance — Financial Governance, Budgeting & Centralized Procurement
 - **URL:** https://ssg.vn/du-an/banking-erp-epm

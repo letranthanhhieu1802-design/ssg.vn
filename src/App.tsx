@@ -31,18 +31,27 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function getInitialRoute() {
   if (typeof window === 'undefined') {
-    return { isAdmin: false, page: 'home' as PageId, subTabId: undefined };
+    return {
+      isAdmin: false,
+      lang: 'vi' as Language,
+      page: 'home' as PageId,
+      subTabId: undefined,
+    };
   }
   return parseRouteFromPathname(window.location.pathname);
 }
 
-function pushCleanPath(nextPath: string) {
+function pushCleanPath(nextPath: string, replace = false) {
   try {
     if (
       typeof window !== 'undefined' &&
       window.location.pathname !== nextPath
     ) {
-      window.history.pushState({}, '', nextPath);
+      if (replace) {
+        window.history.replaceState({}, '', nextPath);
+      } else {
+        window.history.pushState({}, '', nextPath);
+      }
     }
   } catch {
     // Ignore history restrictions inside sandboxed iframes
@@ -52,7 +61,7 @@ function pushCleanPath(nextPath: string) {
 function AppShell() {
   const { dataset } = useCms();
   const initial = useMemo(() => getInitialRoute(), []);
-  const [lang, setLang] = useState<Language>('vi');
+  const [lang, setLang] = useState<Language>(initial.lang);
   const [activePage, setActivePage] = useState<PageId>(initial.page);
   const [activeSubTab, setActiveSubTab] = useState<string | undefined>(
     initial.subTabId
@@ -64,16 +73,24 @@ function AppShell() {
   useEffect(() => {
     if (isFirstRenderRef.current) {
       isFirstRenderRef.current = false;
+      // Normalize alias paths (e.g. /technology -> /en/technology) on initial mount
+      if (!initial.isAdmin) {
+        pushCleanPath(
+          buildPathForRoute(initial.page, initial.subTabId, initial.lang),
+          true
+        );
+      }
       return;
     }
     setRoutePulseKey((k) => k + 1);
-  }, [activePage, activeSubTab, lang]);
+  }, [activePage, activeSubTab, lang, initial.isAdmin, initial.page, initial.subTabId, initial.lang]);
 
   useEffect(() => {
     const handlePopState = () => {
       const parsed = parseRouteFromPathname(window.location.pathname);
       setShowPortal(parsed.isAdmin);
       if (!parsed.isAdmin) {
+        setLang(parsed.lang);
         setActivePage(parsed.page);
         setActiveSubTab(parsed.subTabId);
       }
@@ -90,7 +107,7 @@ function AppShell() {
 
   const exitPortal = () => {
     setShowPortal(false);
-    pushCleanPath(buildPathForRoute(activePage, activeSubTab));
+    pushCleanPath(buildPathForRoute(activePage, activeSubTab, lang));
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -115,6 +132,13 @@ function AppShell() {
     });
   }, [showPortal, lang, activePage, activeSubTab, t, publishedCaseStudies]);
 
+  const handleLanguageChange = (nextLang: Language) => {
+    setLang(nextLang);
+    if (!showPortal) {
+      pushCleanPath(buildPathForRoute(activePage, activeSubTab, nextLang));
+    }
+  };
+
   const handleNavigate = (page: PageId, subTabId?: string) => {
     let targetPage = page;
     let targetSubTab = subTabId;
@@ -132,12 +156,12 @@ function AppShell() {
 
     setActivePage(targetPage);
     setActiveSubTab(targetSubTab);
-    pushCleanPath(buildPathForRoute(targetPage, targetSubTab));
+    pushCleanPath(buildPathForRoute(targetPage, targetSubTab, lang));
   };
 
   const handleCaseUrlSync = (caseId?: string) => {
     setActiveSubTab(caseId);
-    pushCleanPath(buildPathForRoute('case-studies', caseId));
+    pushCleanPath(buildPathForRoute('case-studies', caseId, lang));
   };
 
   if (showPortal) {
@@ -180,7 +204,7 @@ function AppShell() {
       {/* Top Corporate Header with Flexport Mega-Menu */}
       <Navbar
         lang={lang}
-        onLanguageChange={setLang}
+        onLanguageChange={handleLanguageChange}
         activePage={activePage}
         onNavigate={handleNavigate}
         t={t}

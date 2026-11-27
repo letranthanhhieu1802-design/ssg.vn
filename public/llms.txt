@@ -11,23 +11,28 @@
 - Hanoi Branch: Room 401, Floor 4, Savina Building, No. 1 Dinh Le St., Trang Tien Ward, Hoan Kiem Dist., Hanoi, Vietnam
 - Hotline: (84-28) 3547 2425
 - Email: contact@ssg.vn
-- Website: https://ssg.vn
+- Key Contact 1: Mr. Trần Ngọc Anh (Chief Growth Officer) — +84 966 201 188 | anhtn@ssg.vn
+- Key Contact 2: Mr. Lê Trần Thanh Hiếu (Growth Advisor) — +84 795 495 200 | hieultt@ssg.vn
+- Website (VI): https://ssg.vn
+- Website (EN): https://ssg.vn/en
+- LinkedIn: https://www.linkedin.com/company/sunshine-gimasys-jsc/posts/
+- Facebook: https://www.facebook.com/ssgerp/
 
-## Core Pages
-- [Trang chủ / Home](https://ssg.vn/): Overview of SSG enterprise consulting capabilities, Oracle ERP leadership, and industry track record.
-- [Giải pháp / Solutions](https://ssg.vn/giai-phap): 6 enterprise solution pillars (Decision, Orchestration, Operation Excellence, Financial Control, Growth & Market Response, IT Operation), 7 proprietary SSG products, and 10+ packaged industry solutions.
-- [Dịch vụ / Services](https://ssg.vn/dich-vu): 4 core services — Enterprise Management Solutions (ERP/EPM/SCM), Custom Application Development, IT Outsourcing, and System Integration.
-- [Công nghệ / Technology](https://ssg.vn/cong-nghe): 12 international enterprise partner platforms (Oracle, Microsoft, Siemens, Kinaxis, ManageEngine, SAS, NetSuite, iDempiere, Hwacom, dbiz), low-code/app dev stack, and Enterprise AI/RPA automation.
-- [Dự án tiêu biểu / Case Studies](https://ssg.vn/du-an): Proven ERP, EPM, SCM, Payment Hub, ESB/MDM, and IFRS digital transformation engagements across Vietnam.
-- [Về SSG & Liên hệ / About & Contact](https://ssg.vn/ve-ssg): Corporate history (2007–Present), leadership values, HCM & Hanoi offices, and RFP consultation request form.
+## Core Pages (Vietnamese & English)
+- [Trang chủ](https://ssg.vn/) | [Home (EN)](https://ssg.vn/en): Overview of SSG enterprise consulting capabilities, Oracle ERP leadership, and industry track record.
+- [Giải pháp](https://ssg.vn/giai-phap) | [Solutions (EN)](https://ssg.vn/en/solutions): 6 enterprise solution pillars (Decision, Orchestration, Operation Excellence, Financial Control, Growth & Market Response, IT Operation), 7 proprietary SSG products, and 10+ packaged industry solutions.
+- [Dịch vụ](https://ssg.vn/dich-vu) | [Services (EN)](https://ssg.vn/en/services): 4 core services — Enterprise Management Solutions (ERP/EPM/SCM), Custom Application Development, IT Outsourcing, and System Integration.
+- [Công nghệ](https://ssg.vn/cong-nghe) | [Technology (EN)](https://ssg.vn/en/technology): 12 international enterprise partner platforms (Oracle, Microsoft, Siemens, Kinaxis, ManageEngine, SAS, NetSuite, iDempiere, Hwacom, dbiz), low-code/app dev stack, and Enterprise AI/RPA automation.
+- [Dự án tiêu biểu](https://ssg.vn/du-an) | [Case Studies (EN)](https://ssg.vn/en/case-studies): Proven ERP, EPM, SCM, Payment Hub, ESB/MDM, and IFRS digital transformation engagements across Vietnam.
+- [Về SSG & Liên hệ](https://ssg.vn/ve-ssg/lien-he) | [About & Contact (EN)](https://ssg.vn/en/about/contact): Corporate history (2007–Present), leadership values, HCM & Hanoi offices, and RFP consultation request form.
 
 ## Published Case Studies
-- [Banking ERP, Hyperion EPM & Centralized Procurement](https://ssg.vn/du-an/banking-erp-epm): -55% budgeting cycle, 100% real-time budget control across 300+ bank branches.
-- [Multi-Plant Steel Manufacturing ERP, WMS & Actual Costing](https://ssg.vn/du-an/steel-multiplant-erp): T+2 group closing & costing, -28% inventory variance, 99.4% coil traceability.
-- [Nationwide FMCG Supply Chain, Trade Promotion & POS Sync](https://ssg.vn/du-an/fmcg-national-supply): 98.8% OTIF delivery, -40% trade promotion reconciliation time, real-time stock visibility.
-- [Energy Group Financial Consolidation, Payment Hub & EAM](https://ssg.vn/du-an/energy-payment-consolidation): 40+ consolidated subsidiaries, 85% automated host-to-host bank reconciliation, -60% consolidation time.
-- [High-Throughput Logistics ESB, Central MDM & Command Center](https://ssg.vn/du-an/logistics-esb-command): 1M+ daily synced transactions, 99.95% ESB uptime, -70% manual revenue reconciliation.
-- [Digital Office Expense Control & Dual VAS–IFRS Accounting](https://ssg.vn/du-an/services-digital-office-ifrs): 3x faster internal approval workflows, zero paper vouchers, automated parallel VAS & IFRS reporting.
+- [Banking ERP, Hyperion EPM & Centralized Procurement (VI)](https://ssg.vn/du-an/banking-erp-epm) | [(EN)](https://ssg.vn/en/case-studies/banking-erp-epm): -55% budgeting cycle, 100% real-time budget control across 300+ bank branches.
+- [Multi-Plant Steel Manufacturing ERP, WMS & Actual Costing (VI)](https://ssg.vn/du-an/steel-multiplant-erp) | [(EN)](https://ssg.vn/en/case-studies/steel-multiplant-erp): T+2 group closing & costing, -28% inventory variance, 99.4% coil traceability.
+- [Nationwide FMCG Supply Chain, Trade Promotion & POS Sync (VI)](https://ssg.vn/du-an/fmcg-national-supply) | [(EN)](https://ssg.vn/en/case-studies/fmcg-national-supply): 98.8% OTIF delivery, -40% trade promotion reconciliation time, real-time stock visibility.
+- [Energy Group Financial Consolidation, Payment Hub & EAM (VI)](https://ssg.vn/du-an/energy-payment-consolidation) | [(EN)](https://ssg.vn/en/case-studies/energy-payment-consolidation): 40+ consolidated subsidiaries, 85% automated host-to-host bank reconciliation, -60% consolidation time.
+- [High-Throughput Logistics ESB, Central MDM & Command Center (VI)](https://ssg.vn/du-an/logistics-esb-command) | [(EN)](https://ssg.vn/en/case-studies/logistics-esb-command): 1M+ daily synced transactions, 99.95% ESB uptime, -70% manual revenue reconciliation.
+- [Digital Office Expense Control & Dual VAS–IFRS Accounting (VI)](https://ssg.vn/du-an/services-digital-office-ifrs) | [(EN)](https://ssg.vn/en/case-studies/services-digital-office-ifrs): 3x faster internal approval workflows, zero paper vouchers, automated parallel VAS & IFRS reporting.
 
 ## Complete AI Knowledge Dossier & Official Documents
 - [Full Machine-Readable Dossier (llms-full.txt)](https://ssg.vn/llms-full.txt): Complete structured reference of all SSG services, products, platforms, industry vertical packages, clients, and case study details.

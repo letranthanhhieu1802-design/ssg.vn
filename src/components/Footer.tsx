@@ -1,5 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Check, ChevronDown, Download, Mail } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Download,
+  Mail,
+  Phone,
+} from 'lucide-react';
 import { CorporateDictionary, PageId } from '../data/translations';
 import { SsgLogo, SsgStylizedGWatermark } from './SsgBrandElements';
 import { useCms } from '../context/CmsContext';
@@ -393,9 +401,67 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 pt-6 pb-6 overflow-hidden">
         {/* Subtle SSG Stylized 'G' Auxiliary Graphic Watermark (Guideline Page 17-18) */}
         <SsgStylizedGWatermark className="hidden lg:block absolute -right-12 -bottom-16 w-[340px] h-[340px] opacity-40" />
-        {/* Top Row: Clean Brand Logo */}
-        <div className="border-t border-white/15 py-6 sm:py-8 flex items-center">
+        {/* Top Row: Clean Brand Logo + Editorial Official Social Links */}
+        <div className="border-t border-white/15 py-6 sm:py-8 flex flex-wrap items-center justify-between gap-4">
           <SsgLogo variant="negative" height={34} />
+
+          <div className="flex items-center gap-5 sm:gap-6">
+            <a
+              href="https://www.linkedin.com/company/sunshine-gimasys-jsc/posts/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SSG JSC on LinkedIn"
+              title="LinkedIn — SSG JSC"
+              className="group relative inline-flex items-center gap-2.5 py-1.5 text-[#D5E1EC] hover:text-white transition-colors duration-300"
+            >
+              <span className="w-7 h-7 rounded-full bg-white/[0.07] group-hover:bg-[#00FFFF]/15 text-[#94A7BC] group-hover:text-[#00FFFF] flex items-center justify-center transition-colors duration-300">
+                <svg
+                  className="w-3.5 h-3.5 fill-current shrink-0"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </span>
+              <span className="text-[13px] font-medium tracking-[0.01em]">
+                LinkedIn
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#7E93AA] group-hover:text-[#00FFFF] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#70CDDD] to-[#00FFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+              />
+            </a>
+
+            <span className="h-3.5 w-[1px] bg-white/15" aria-hidden="true" />
+
+            <a
+              href="https://www.facebook.com/ssgerp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SSG JSC on Facebook"
+              title="Facebook — SSG ERP"
+              className="group relative inline-flex items-center gap-2.5 py-1.5 text-[#D5E1EC] hover:text-white transition-colors duration-300"
+            >
+              <span className="w-7 h-7 rounded-full bg-white/[0.07] group-hover:bg-[#00FFFF]/15 text-[#94A7BC] group-hover:text-[#00FFFF] flex items-center justify-center transition-colors duration-300">
+                <svg
+                  className="w-3.5 h-3.5 fill-current shrink-0"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </span>
+              <span className="text-[13px] font-medium tracking-[0.01em]">
+                Facebook
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#7E93AA] group-hover:text-[#00FFFF] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#70CDDD] to-[#00FFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+              />
+            </a>
+          </div>
         </div>
 
         {/* 4-Column Balanced Navigation Grid (Collapsible Accordions on < sm Mobile) */}
@@ -594,18 +660,75 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Bottom Legal, Copyright & Internal CMS Portal Entry */}
+        {/* Executive Key Contacts Strip */}
+        <div className="border-t border-white/15 py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start lg:items-center">
+          <div className="lg:col-span-3">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#70CDDD]">
+              {isVi ? 'Đầu mối liên hệ chính' : 'Key Contacts'}
+            </div>
+            <p className="text-[12.5px] text-[#94A7BC] mt-1 leading-relaxed">
+              {isVi
+                ? 'Trao đổi trực tiếp về tư vấn giải pháp & hợp tác dự án.'
+                : 'Direct executive points of contact for advisory & partnerships.'}
+            </p>
+          </div>
+
+          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
+            {[
+              {
+                name: 'Mr. Trần Ngọc Anh',
+                role: 'Chief Growth Officer',
+                phoneDisplay: '+84 966 201 188',
+                phoneHref: 'tel:+84966201188',
+                email: 'anhtn@ssg.vn',
+              },
+              {
+                name: 'Mr. Lê Trần Thanh Hiếu',
+                role: 'Growth Advisor',
+                phoneDisplay: '+84 795 495 200',
+                phoneHref: 'tel:+84795495200',
+                email: 'hieultt@ssg.vn',
+              },
+            ].map((person) => (
+              <div
+                key={person.email}
+                className="pl-4 border-l border-[#70CDDD]/45 space-y-1.5"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <span className="text-[14.5px] font-semibold text-white">
+                    {person.name}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#70CDDD]">
+                    {person.role}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-[#B8C8D8]">
+                  <a
+                    href={person.phoneHref}
+                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors tabular-nums"
+                  >
+                    <Phone className="w-3 h-3 text-[#70CDDD] shrink-0" />
+                    <span>{person.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={`mailto:${person.email}`}
+                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                  >
+                    <Mail className="w-3 h-3 text-[#70CDDD] shrink-0" />
+                    <span>{person.email}</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Legal & Copyright */}
         <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#7E93AA]">
           <span>{t.footer.copyright}</span>
-          {onOpenPortal && (
-            <button
-              type="button"
-              onClick={onOpenPortal}
-              className="text-[#94A7BC] hover:text-[#70CDDD] transition-colors cursor-pointer"
-            >
-              {isVi ? 'Quản trị nội dung' : 'Content Portal'}
-            </button>
-          )}
+          <span className="text-[#7E93AA]/80">
+            {isVi ? 'MST: 0305400820 · Thành lập 2007' : 'TAX ID: 0305400820 · EST. 2007'}
+          </span>
         </div>
       </div>
     </footer>

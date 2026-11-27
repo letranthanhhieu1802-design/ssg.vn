@@ -1,88 +1,258 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Corporate Pages -->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <!-- Core Corporate Pages (Vietnamese & English with reciprocal hreflang) -->
   <url>
     <loc>https://ssg.vn/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ssg.vn/en</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
     <loc>https://ssg.vn/giai-phap</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/giai-phap" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/solutions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/giai-phap" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://ssg.vn/en/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/giai-phap" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/solutions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/giai-phap" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <url>
     <loc>https://ssg.vn/dich-vu</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/dich-vu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/dich-vu" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ssg.vn/cong-nghe</loc>
+    <loc>https://ssg.vn/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/dich-vu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/dich-vu" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ssg.vn/cong-nghe</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/cong-nghe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/technology" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/cong-nghe" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://ssg.vn/en/technology</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/cong-nghe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/technology" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/cong-nghe" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
     <loc>https://ssg.vn/du-an</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://ssg.vn/en/case-studies</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
     <loc>https://ssg.vn/ve-ssg</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/ve-ssg" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/ve-ssg" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ssg.vn/ve-ssg/contact</loc>
+    <loc>https://ssg.vn/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/ve-ssg" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/ve-ssg" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Published Enterprise Case Studies -->
+  <url>
+    <loc>https://ssg.vn/ve-ssg/lien-he</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/ve-ssg/lien-he" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/about/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/ve-ssg/lien-he" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ssg.vn/en/about/contact</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/ve-ssg/lien-he" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/about/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/ve-ssg/lien-he" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Published Enterprise Case Studies (Bilingual VI & EN) -->
   <url>
     <loc>https://ssg.vn/du-an/banking-erp-epm</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/banking-erp-epm" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/banking-erp-epm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/banking-erp-epm" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ssg.vn/du-an/steel-multiplant-erp</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://ssg.vn/du-an/fmcg-national-supply</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://ssg.vn/du-an/energy-payment-consolidation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://ssg.vn/du-an/logistics-esb-command</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://ssg.vn/du-an/services-digital-office-ifrs</loc>
+    <loc>https://ssg.vn/en/case-studies/banking-erp-epm</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/banking-erp-epm" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/banking-erp-epm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/banking-erp-epm" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- Company Profile PDF & AI Knowledge Feed -->
+  <url>
+    <loc>https://ssg.vn/du-an/steel-multiplant-erp</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/steel-multiplant-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/steel-multiplant-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/steel-multiplant-erp" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ssg.vn/en/case-studies/steel-multiplant-erp</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/steel-multiplant-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/steel-multiplant-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/steel-multiplant-erp" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://ssg.vn/du-an/fmcg-national-supply</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/fmcg-national-supply" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/fmcg-national-supply" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/fmcg-national-supply" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ssg.vn/en/case-studies/fmcg-national-supply</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/fmcg-national-supply" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/fmcg-national-supply" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/fmcg-national-supply" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://ssg.vn/du-an/energy-payment-consolidation</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/energy-payment-consolidation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/energy-payment-consolidation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/energy-payment-consolidation" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ssg.vn/en/case-studies/energy-payment-consolidation</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/energy-payment-consolidation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/energy-payment-consolidation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/energy-payment-consolidation" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://ssg.vn/du-an/logistics-esb-command</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/logistics-esb-command" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/logistics-esb-command" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/logistics-esb-command" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ssg.vn/en/case-studies/logistics-esb-command</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/logistics-esb-command" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/logistics-esb-command" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/logistics-esb-command" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://ssg.vn/du-an/services-digital-office-ifrs</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/services-digital-office-ifrs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/services-digital-office-ifrs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/services-digital-office-ifrs" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ssg.vn/en/case-studies/services-digital-office-ifrs</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://ssg.vn/du-an/services-digital-office-ifrs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssg.vn/en/case-studies/services-digital-office-ifrs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssg.vn/du-an/services-digital-office-ifrs" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Company Profile PDF -->
   <url>
     <loc>https://ssg.vn/assets/aistudio/SSG_Profile_9694e57a.pdf</loc>
     <lastmod>2026-11-26</lastmod>

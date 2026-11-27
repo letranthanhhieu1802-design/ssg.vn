@@ -632,6 +632,8 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                     <img
                       src={featuredItem.image}
                       alt={featuredItem.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
                     />
@@ -711,6 +713,8 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                         <img
                           src={item.image}
                           alt={item.imageAlt}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
